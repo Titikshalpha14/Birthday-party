@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>A Little Birthday World</title>
+<style>
+:root{--wine:#70283b;--wine2:#8d3c50;--rose:#efc9c7;--cream:#fff7eb;--gold:#c7a46b;--ink:#4d3034}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f7e5df;color:var(--ink);font-family:Georgia,serif}
+#game{position:fixed;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#43242b99}
+.card{width:min(540px,100%);max-height:94vh;overflow:auto;background:var(--cream);border:4px solid var(--gold);outline:2px solid #fff2dc;border-radius:18px;padding:22px;text-align:center;box-shadow:0 14px 45px #49222c55}
+h1{font-size:clamp(27px,6vw,42px);margin:4px 0 8px;color:var(--wine)}p{line-height:1.45;margin:8px 0 16px}
+input,select{width:100%;padding:12px;border:2px solid #d9b9a9;border-radius:10px;background:#fffdf8;font-size:16px;color:var(--ink)}
+label{display:block;text-align:left;font-size:14px;margin:10px 0 5px}
+button{border:0;border-radius:10px;background:var(--wine);color:white;padding:13px 17px;font-size:15px;cursor:pointer;margin:6px}
+button.secondary{background:#d9b7a9;color:#512f39}
+button:active{transform:translateY(1px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#guestTag{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff8ebed;border:2px solid var(--gold);border-radius:20px;padding:8px 14px;font-size:14px;white-space:nowrap}
+#help{position:absolute;left:12px;bottom:12px;background:#4b2939cc;color:white;padding:9px 12px;border-radius:10px;font:12px Arial}
+#joystick{position:absolute;left:18px;bottom:22px;width:120px;height:120px;border-radius:50%;background:#fff7;border:3px solid #fff9;pointer-events:auto;touch-action:none;display:none}
+#knob{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:#8b5261;border:3px solid #fff}
+#actions{position:absolute;right:12px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:auto}
+#actions button{font-size:12px;padding:11px 13px}
+#notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff8ebed;border:2px solid var(--gold);border-radius:14px;padding:12px 16px;text-align:center;max-width:90%;display:none}
+#photoPanel{display:none}
+#photoCanvas{width:min(100%,420px);height:auto;image-rendering:pixelated;border:4px solid var(--gold);border-radius:8px}
+.swatches{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.swatch{width:34px;height:34px;border:3px solid white;outline:1px solid #c6a68d;border-radius:50%;padding:0;margin:3px}
+@media(min-width:760px){#joystick{display:none!important}}
+@media(max-width:759px){#help{display:none}#joystick{display:block}.card{padding:17px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="panel" id="intro"><div class="card">
+  <div style="letter-spacing:.2em;text-transform:uppercase;font:11px Arial;color:#9a715b">A little celebration, just for you</div>
+  <h1>Welcome to my birthday! ♡</h1>
+  <p>Make a little pixel character, explore the party hall, and save a birthday memory with me.</p>
+  <label for="guestName">What should we call you?</label><input id="guestName" maxlength="18" placeholder="Your name" autocomplete="given-name">
+  <div class="row">
+    <div><label for="hair">Hair style</label><select id="hair"><option>Curly</option><option>Long</option><option>Short</option><option>Ponytail</option></select></div>
+    <div><label for="hairColor">Hair colour</label><select id="hairColor"><option value="#292027">Black</option><option value="#51352d">Dark brown</option><option value="#a65e38">Auburn</option><option value="#d7a66f">Blonde</option></select></div>
+    <div><label for="skin">Skin tone</label><select id="skin"><option value="#f2c9a8">Warm peach</option><option value="#d99b78">Tan</option><option value="#ad7055">Deep</option><option value="#f0d8bd">Light</option></select></div>
+    <div><label for="outfit">Outfit</label><select id="outfit"><option value="#a94b61">Rose</option><option value="#70283b">Burgundy</option><option value="#e8d8bd">Ivory</option><option value="#a89abf">Lavender</option><option value="#78968b">Sage</option><option value="#d99a75">Peach</option></select></div>
+  </div>
+  <label for="accessory">Accessory</label><select id="accessory"><option value="bow">Little bow</option><option value="crown">Tiny crown</option><option value="flower">Flower clip</option><option value="none">No accessory</option></select>
+  <button id="enter">Create my character & enter</button>
+</div></div>
+<div id="hud"><div id="guestTag"></div><div id="help">MOVE · WASD / ARROW KEYS<br>Walk to a table, cake or photo booth.</div><div id="joystick"><div id="knob"></div></div><div id="actions"><button id="cakeBtn">🎂 Cake ceremony</button><button id="photoBtn">📸 Take our picture</button><button id="customBtn" class="secondary">✦ Change character</button></div></div>
+<div id="notice"></div>
+<div class="panel" id="photoPanel"><div class="card"><h1>Your birthday memory ♡</h1><p>A little keepsake from the celebration.</p><canvas id="photoCanvas" width="480" height="360"></canvas><div><button id="download">Download picture</button><button class="secondary" id="closePhoto">Back to party</button></div></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+let W=960,H=640,dpr=1,started=false,keys={},guest={name:'Guest',hair:'Curly',hairColor:'#292027',skin:'#f2c9a8',outfit:'#a94b61',accessory:'bow',x:480,y:405};
+let cam={x:0,y:0},joy={x:0,y:0},cakeShown=false;
+const host={name:'Birthday Girl',x:480,y:270,hairColor:'#21191e',skin:'#f0c9aa',outfit:'#70283b',accessory:'crown'};
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+const tables=[{x:260,y:275},{x:700,y:275},{x:260,y:530},{x:700,y:530},{x:480,y:555}];
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function tileFloor(){rect(0,0,960,640,'#f2dcd3');for(let y=0;y<640;y+=32)for(let x=0;x<960;x+=32){rect(x,y,31,31,((x/32+y/32)%2?'#f5e5dc':'#eed6ce'))}rect(0,0,960,45,'#8a4354');rect(0,42,960,8,'#c7a46b');}
+function flower(x,y){rect(x-3,y-3,6,6,'#d58e9d');rect(x-8,y,5,5,'#f6d6c8');rect(x+3,y,5,5,'#f6d6c8');rect(x,y-8,5,5,'#f6d6c8');rect(x,y+3,5,5,'#f6d6c8');rect(x-2,y-2,4,4,'#d7ad65')}
+function drawTable(t){rect(t.x-50,t.y-22,100,45,'#b97c80');rect(t.x-46,t.y-27,92,43,'#fff0e5');rect(t.x-43,t.y-24,86,36,'#f5d9d4');rect(t.x-7,t.y+17,14,27,'#b88b62');for(const a of [-1,1]){rect(t.x+a*63-12,t.y-7,24,24,'#9a5864');rect(t.x+a*63-9,t.y-10,18,8,'#d99fa3')}flower(t.x,t.y-5)}
+function drawCake(x,y,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);rect(-31,9,62,8,'#d2b4a0');rect(-26,-12,52,22,'#f6d9c4');rect(-28,-16,56,8,'#fff1df');rect(-20,-25,40,10,'#e9b6b2');rect(-2,-37,4,13,'#c8a35f');rect(-3,-44,6,8,'#f6c76e');ctx.restore()}
+function drawBalloon(x,y,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,11,15,0,0,Math.PI*2);ctx.fill();rect(x-1,y+14,2,23,'#b68d7d')}
+function drawCharacter(ch,scale=1){ctx.save();ctx.translate(Math.round(ch.x),Math.round(ch.y));ctx.scale(scale,scale);
+ // shadow, shoes, dress/body
+ rect(-12,15,24,5,'#b98f83');rect(-10,8,7,10,'#5b3941');rect(3,8,7,10,'#5b3941');
+ rect(-13,-5,26,18,ch.outfit);rect(-17,3,34,5,ch.outfit);rect(-7,-10,14,7,ch.skin);
+ // hair back and face
+ rect(-14,-35,28,30,ch.hairColor);rect(-12,-37,24,23,ch.skin);rect(-15,-34,5,25,ch.hairColor);rect(10,-34,5,25,ch.hairColor);
+ if(ch.hair==='Curly'){for(let i=0;i<7;i++){let xx=-15+(i%4)*9, yy=-39+Math.floor(i/4)*8;rect(xx,yy,8,8,ch.hairColor)}}
+ else if(ch.hair==='Ponytail'){rect(11,-31,9,17,ch.hairColor);rect(14,-17,8,7,ch.hairColor)}
+ else if(ch.hair==='Short'){rect(-13,-39,26,9,ch.hairColor)}
+ else{rect(-15,-38,30,10,ch.hairColor)}
+ rect(-7,-27,3,3,'#3c2830');rect(5,-27,3,3,'#3c2830');rect(-4,-19,8,2,'#b96d70');
+ if(ch.accessory==='crown'){rect(-8,-47,16,5,'#c7a45f');rect(-7,-52,4,6,'#d7b96f');rect(-1,-55,4,9,'#d7b96f');rect(5,-52,4,6,'#d7b96f')}
+ if(ch.accessory==='bow'){rect(8,-40,7,5,'#b94e68');rect(14,-40,5,5,'#b94e68')}
+ if(ch.accessory==='flower'){flower(13,-38)}
+ ctx.restore();
+ // name tag
+ ctx.font='bold 12px Georgia';const tw=ctx.measureText(ch.name).width;rect(ch.x-tw/2-7,ch.y-72,tw+14,19,'#fff7e9');ctx.strokeStyle='#c7a46b';ctx.strokeRect(ch.x-tw/2-7,ch.y-72,tw+14,19);ctx.fillStyle='#672b3e';ctx.textAlign='center';ctx.fillText(ch.name,ch.x,ch.y-58);
+}
+function drawScene(){ctx.clearRect(0,0,W,H);const scale=Math.min(W/960,H/640);const ox=(W-960*scale)/2,oy=(H-640*scale)/2;ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
+ tileFloor(); // wall decor
+ for(let x=40;x<960;x+=110){drawBalloon(x,90,['#e8b9b7','#f7e9d6','#c58b98'][Math.floor(x/110)%3])}
+ rect(355,65,250,115,'#d9a6a2');rect(370,78,220,90,'#fff0e4');ctx.fillStyle='#70283b';ctx.font='bold 25px Georgia';ctx.textAlign='center';ctx.fillText('HAPPY BIRTHDAY',480,112);ctx.font='16px Georgia';ctx.fillText('A little celebration ♡',480,140);
+ // cake stage
+ rect(405,190,150,25,'#a85d6b');rect(420,170,120,25,'#f5dcd2');drawCake(480,166,.9);
+ tables.forEach(drawTable);
+ // potted flowers
+ for(const [x,y] of [[100,220],[860,220],[100,500],[860,500]]){rect(x-12,y,24,16,'#a76e61');flower(x,y-8)}
+ // host and guests as decorative crowd
+ const extras=[{x:170,y:360,name:'Mia',outfit:'#d6a3a2',skin:'#e9c3a6',hairColor:'#4a302c',hair:'Long',accessory:'flower'},{x:790,y:390,name:'Ava',outfit:'#a8b9a5',skin:'#d89d7a',hairColor:'#211c20',hair:'Curly',accessory:'bow'},{x:350,y:465,name:'Noah',outfit:'#8296ad',skin:'#f0c9aa',hairColor:'#5a4035',hair:'Short',accessory:'none'}];
+ extras.forEach(c=>drawCharacter(c,.82));drawCharacter(host,.95);
+ if(started)drawCharacter(guest,1);
+ // table labels
+ ctx.font='13px Georgia';ctx.fillStyle='#744553';ctx.textAlign='center';ctx.fillText('Find a seat ♡',480,620);
+ ctx.restore();
+}
+function notify(t){const n=document.getElementById('notice');n.textContent=t;n.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.style.display='none',3000)}
+function enter(){const name=document.getElementById('guestName').value.trim();if(!name){notify('Please enter your name first!');return}guest.name=name;guest.hair=document.getElementById('hair').value;guest.hairColor=document.getElementById('hairColor').value;guest.skin=document.getElementById('skin').value;guest.outfit=document.getElementById('outfit').value;guest.accessory=document.getElementById('accessory').value;guest.x=480;guest.y=405;started=true;document.getElementById('intro').style.display='none';document.getElementById('hud').style.display='block';document.getElementById('guestTag').textContent='Welcome to the party, '+name+' ♡';notify('Your character is ready! Explore the party hall.');try{localStorage.setItem('birthdayGuestAvatar',JSON.stringify(guest))}catch(e){}}
+document.getElementById('enter').onclick=enter;
+document.getElementById('customBtn').onclick=()=>{document.getElementById('intro').style.display='flex';document.getElementById('guestName').value=guest.name;document.getElementById('hair').value=guest.hair;document.getElementById('hairColor').value=guest.hairColor;document.getElementById('skin').value=guest.skin;document.getElementById('outfit').value=guest.outfit;document.getElementById('accessory').value=guest.accessory};
+function cake(){cakeShown=true;notify('The birthday cake is being cut! 🍰 A slice is saved just for you.');}
+document.getElementById('cakeBtn').onclick=cake;
+function makePhoto(){const c=document.getElementById('photoCanvas'),p=c.getContext('2d');p.fillStyle='#f3d9d2';p.fillRect(0,0,480,360);for(let i=0;i<480;i+=32)for(let j=0;j<360;j+=32){p.fillStyle=((i+j)/32%2?'#f5e5dc':'#efd3cc');p.fillRect(i,j,31,31)}p.fillStyle='#7b3045';p.fillRect(28,22,424,316);p.fillStyle='#fff1e4';p.fillRect(38,32,404,306);p.fillStyle='#7b3045';p.font='bold 23px Georgia';p.textAlign='center';p.fillText('A LITTLE BIRTHDAY MEMORY',240,68);
+ const old=guest.x,oldy=guest.y;guest.x=170;guest.y=220;drawPhotoChar(p,guest,170,205);drawPhotoChar(p,host,310,205);p.fillStyle='#7b3045';p.font='bold 18px Georgia';p.fillText(guest.name+' & Birthday Girl',240,292);p.font='14px Georgia';p.fillText('December 14, 2026  ♡',240,318);document.getElementById('photoPanel').style.display='flex'}
+function drawPhotoChar(p,ch,x,y){p.fillStyle='#b68c80';p.fillRect(x-26,y+50,52,8);p.fillStyle=ch.outfit;p.fillRect(x-20,y+3,40,48);p.fillStyle=ch.skin;p.fillRect(x-15,y-34,30,32);p.fillStyle=ch.hairColor;p.fillRect(x-17,y-40,34,14);p.fillRect(x-18,y-30,7,26);p.fillRect(x+11,y-30,7,26);p.fillStyle='#38252b';p.fillRect(x-8,y-22,4,4);p.fillRect(x+5,y-22,4,4);if(ch.accessory==='crown'){p.fillStyle='#c7a45f';p.fillRect(x-9,y-49,18,6);p.fillRect(x-5,y-56,5,8);p.fillRect(x+2,y-56,5,8)}}
+document.getElementById('photoBtn').onclick=makePhoto;
+document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.download='birthday-memory-'+guest.name.replace(/[^a-z0-9]/gi,'-')+'.png';a.href=document.getElementById('photoCanvas').toDataURL('image/png');a.click()};
+document.getElementById('closePhoto').onclick=()=>document.getElementById('photoPanel').style.display='none';
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const joyEl=document.getElementById('joystick'),knob=document.getElementById('knob');function joyMove(e){const r=joyEl.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),m=38,k=len>m?m/len:1;joy.x=dx*k/m;joy.y=dy*k/m;knob.style.transform=`translate(${dx*k}px,${dy*k}px)`}
+joyEl.addEventListener('pointerdown',e=>{joyEl.setPointerCapture(e.pointerId);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(joyEl.hasPointerCapture(e.pointerId))joyMove(e)});function joyEnd(){joy.x=joy.y=0;knob.style.transform=''}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+let last=performance.now();function loop(now){const dt=Math.min((now-last)/1000,.04);last=now;if(started){let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;const len=Math.hypot(dx,dy);if(len>.08){dx/=Math.max(1,len);dy/=Math.max(1,len);guest.x=Math.max(45,Math.min(915,guest.x+dx*145*dt));guest.y=Math.max(220,Math.min(590,guest.y+dy*145*dt))}}drawScene();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+try{const saved=JSON.parse(localStorage.getItem('birthdayGuestAvatar')||'null');if(saved){guest={...guest,...saved};document.getElementById('guestName').value=guest.name;document.getElementById('hair').value=guest.hair;document.getElementById('hairColor').value=guest.hairColor;document.getElementById('skin').value=guest.skin;document.getElementById('outfit').value=guest.outfit;document.getElementById('accessory').value=guest.accessory}}catch(e){}
+})();
+</script>
+</body></html>
