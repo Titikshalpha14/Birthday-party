@@ -38,7 +38,7 @@ button:active{transform:translateY(1px)}
 <div class="panel" id="intro"><div class="card">
   <div style="letter-spacing:.2em;text-transform:uppercase;font:11px Arial;color:#9a715b">A little celebration, just for you</div>
   <h1>Welcome to my birthday! ♡</h1>
-  <p>Make a little pixel character, explore the party hall, and save a birthday memory with me.</p>
+  <p>Create your own little pixel character, explore the grand ballroom, and save a birthday memory with me.</p>
   <label for="guestName">What should we call you?</label><input id="guestName" maxlength="18" placeholder="Your name" autocomplete="given-name">
   <div class="row">
     <div><label for="hair">Hair style</label><select id="hair"><option>Curly</option><option>Long</option><option>Short</option><option>Ponytail</option></select></div>
@@ -62,9 +62,48 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight
 addEventListener('resize',resize);resize();
 const tables=[{x:260,y:275},{x:700,y:275},{x:260,y:530},{x:700,y:530},{x:480,y:555}];
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
-function tileFloor(){rect(0,0,960,640,'#f2dcd3');for(let y=0;y<640;y+=32)for(let x=0;x<960;x+=32){rect(x,y,31,31,((x/32+y/32)%2?'#f5e5dc':'#eed6ce'))}rect(0,0,960,45,'#8a4354');rect(0,42,960,8,'#c7a46b');}
+function tileFloor(){
+  // Warm parquet floor with a decorative border and ballroom walls.
+  rect(0,0,960,640,'#ead1c9');
+  rect(18,18,924,604,'#b77a7b');
+  rect(26,26,908,588,'#f4e3d9');
+  for(let y=50;y<610;y+=28){
+    for(let x=42;x<920;x+=56){
+      rect(x,y,54,26,((Math.floor(x/56)+Math.floor(y/28))%2?'#f1ddd3':'#eed6cc'));
+      rect(x+2,y+2,50,22,((Math.floor(x/56)+Math.floor(y/28))%2?'#f3e2d9':'#f0dbd2'));
+    }
+  }
+  // perimeter skirting and upper wall
+  rect(0,0,960,48,'#713044'); rect(0,43,960,8,'#c8a66e');
+  rect(0,48,960,9,'#9a5965');
+  // wall panels
+  for(let x=35;x<940;x+=115){
+    rect(x,8,78,31,'#8d4357'); rect(x+5,12,68,23,'#f0d5ca');
+    rect(x+9,16,60,15,'#f8e9dc');
+  }
+  // side carpet runner
+  rect(30,220,20,310,'#c18b91'); rect(33,223,14,304,'#ead0ca');
+  rect(910,220,20,310,'#c18b91'); rect(913,223,14,304,'#ead0ca');
+  // gold floor inlay
+  rect(65,585,830,3,'#c7a46b'); rect(65,592,830,2,'#c7a46b');
+}
 function flower(x,y){rect(x-3,y-3,6,6,'#d58e9d');rect(x-8,y,5,5,'#f6d6c8');rect(x+3,y,5,5,'#f6d6c8');rect(x,y-8,5,5,'#f6d6c8');rect(x,y+3,5,5,'#f6d6c8');rect(x-2,y-2,4,4,'#d7ad65')}
-function drawTable(t){rect(t.x-50,t.y-22,100,45,'#b97c80');rect(t.x-46,t.y-27,92,43,'#fff0e5');rect(t.x-43,t.y-24,86,36,'#f5d9d4');rect(t.x-7,t.y+17,14,27,'#b88b62');for(const a of [-1,1]){rect(t.x+a*63-12,t.y-7,24,24,'#9a5864');rect(t.x+a*63-9,t.y-10,18,8,'#d99fa3')}flower(t.x,t.y-5)}
+function drawTable(t){
+  // Four upholstered chairs around each banquet table.
+  for(const [cx,cy] of [[t.x-66,t.y-3],[t.x+66,t.y-3],[t.x,t.y-45],[t.x,t.y+43]]){
+    rect(cx-13,cy-10,26,22,'#8d4659'); rect(cx-10,cy-7,20,16,'#c7838b');
+    rect(cx-8,cy-5,16,12,'#e7b8b5');
+  }
+  // tablecloth, gold trim and centrepiece
+  rect(t.x-51,t.y-25,102,54,'#b77a80');
+  rect(t.x-48,t.y-28,96,51,'#fff0e4');
+  rect(t.x-44,t.y-24,88,43,'#f4dcd4');
+  rect(t.x-40,t.y-20,80,35,'#f7e8df');
+  rect(t.x-2,t.y+17,4,10,'#bd9569');
+  flower(t.x,t.y-3);
+  rect(t.x-16,t.y-5,5,5,'#d5b06c'); rect(t.x+12,t.y-5,5,5,'#d5b06c');
+  rect(t.x-4,t.y+5,8,3,'#c88a91');
+}
 function drawCake(x,y,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);rect(-31,9,62,8,'#d2b4a0');rect(-26,-12,52,22,'#f6d9c4');rect(-28,-16,56,8,'#fff1df');rect(-20,-25,40,10,'#e9b6b2');rect(-2,-37,4,13,'#c8a35f');rect(-3,-44,6,8,'#f6c76e');ctx.restore()}
 function drawBalloon(x,y,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,11,15,0,0,Math.PI*2);ctx.fill();rect(x-1,y+14,2,23,'#b68d7d')}
 function drawCharacter(ch,scale=1){ctx.save();ctx.translate(Math.round(ch.x),Math.round(ch.y));ctx.scale(scale,scale);
@@ -85,22 +124,84 @@ function drawCharacter(ch,scale=1){ctx.save();ctx.translate(Math.round(ch.x),Mat
  // name tag
  ctx.font='bold 12px Georgia';const tw=ctx.measureText(ch.name).width;rect(ch.x-tw/2-7,ch.y-72,tw+14,19,'#fff7e9');ctx.strokeStyle='#c7a46b';ctx.strokeRect(ch.x-tw/2-7,ch.y-72,tw+14,19);ctx.fillStyle='#672b3e';ctx.textAlign='center';ctx.fillText(ch.name,ch.x,ch.y-58);
 }
-function drawScene(){ctx.clearRect(0,0,W,H);const scale=Math.min(W/960,H/640);const ox=(W-960*scale)/2,oy=(H-640*scale)/2;ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
- tileFloor(); // wall decor
- for(let x=40;x<960;x+=110){drawBalloon(x,90,['#e8b9b7','#f7e9d6','#c58b98'][Math.floor(x/110)%3])}
- rect(355,65,250,115,'#d9a6a2');rect(370,78,220,90,'#fff0e4');ctx.fillStyle='#70283b';ctx.font='bold 25px Georgia';ctx.textAlign='center';ctx.fillText('HAPPY BIRTHDAY',480,112);ctx.font='16px Georgia';ctx.fillText('A little celebration ♡',480,140);
- // cake stage
- rect(405,190,150,25,'#a85d6b');rect(420,170,120,25,'#f5dcd2');drawCake(480,166,.9);
- tables.forEach(drawTable);
- // potted flowers
- for(const [x,y] of [[100,220],[860,220],[100,500],[860,500]]){rect(x-12,y,24,16,'#a76e61');flower(x,y-8)}
- // host and guests as decorative crowd
- const extras=[{x:170,y:360,name:'Mia',outfit:'#d6a3a2',skin:'#e9c3a6',hairColor:'#4a302c',hair:'Long',accessory:'flower'},{x:790,y:390,name:'Ava',outfit:'#a8b9a5',skin:'#d89d7a',hairColor:'#211c20',hair:'Curly',accessory:'bow'},{x:350,y:465,name:'Noah',outfit:'#8296ad',skin:'#f0c9aa',hairColor:'#5a4035',hair:'Short',accessory:'none'}];
- extras.forEach(c=>drawCharacter(c,.82));drawCharacter(host,.95);
- if(started)drawCharacter(guest,1);
- // table labels
- ctx.font='13px Georgia';ctx.fillStyle='#744553';ctx.textAlign='center';ctx.fillText('Find a seat ♡',480,620);
- ctx.restore();
+function drawScene(){
+  ctx.clearRect(0,0,W,H);
+  const scale=Math.min(W/960,H/640),ox=(W-960*scale)/2,oy=(H-640*scale)/2;
+  ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
+  tileFloor();
+
+  // Tall arched windows along the back wall.
+  for(const x of [105,285,675,855]){
+    rect(x-36,57,72,118,'#7b3c50');rect(x-30,63,60,106,'#d9a8a4');
+    rect(x-24,69,48,94,'#f8e9df');rect(x-2,69,4,94,'#c99b70');
+    rect(x-24,111,48,4,'#c99b70');
+    // curtains
+    rect(x-40,58,9,117,'#a64f67');rect(x+31,58,9,117,'#a64f67');
+    rect(x-44,58,17,8,'#c78b91');rect(x+27,58,17,8,'#c78b91');
+  }
+
+  // Grand birthday banner.
+  rect(335,54,290,82,'#8a4054');rect(343,61,274,68,'#f8e8d9');
+  rect(350,68,260,54,'#f1d3c9');
+  ctx.textAlign='center';ctx.fillStyle='#70283b';ctx.font='bold 23px Georgia';
+  ctx.fillText('HAPPY BIRTHDAY',480,91);
+  ctx.font='14px Georgia';ctx.fillText('a little celebration ♡',480,114);
+  rect(335,54,9,82,'#c6a36b');rect(616,54,9,82,'#c6a36b');
+
+  // Hanging chandeliers.
+  for(const x of [210,480,750]){
+    rect(x-2,0,4,28,'#c7a46b');rect(x-25,26,50,5,'#c7a46b');
+    rect(x-18,31,36,5,'#e8c98b');rect(x-12,36,24,5,'#c7a46b');
+    for(const dx of [-20,-10,0,10,20])rect(x+dx-2,42,4,7,'#f6d58b');
+  }
+
+  // Balloon clusters and floor plants.
+  for(const [x,y,c] of [[72,190,'#d99aa2'],[888,190,'#d99aa2'],[80,555,'#c58b98'],[880,555,'#c58b98']]){
+    drawBalloon(x,y,c);drawBalloon(x+15,y+12,'#f3dfd2');drawBalloon(x-14,y+17,'#b87586');
+    rect(x-12,y+39,24,17,'#a66c60');flower(x,y+32);
+  }
+
+  // Raised cake stage at the back.
+  rect(365,151,230,20,'#9b5264');rect(375,145,210,12,'#d2aa79');
+  rect(400,169,160,18,'#f2d9d0');rect(410,174,140,9,'#c28a8c');
+  drawCake(480,160,1.08);
+  ctx.font='12px Georgia';ctx.fillStyle='#6f3447';ctx.fillText('THE BIRTHDAY CAKE',480,207);
+
+  // Dance floor in the centre with gold edging.
+  rect(345,238,270,210,'#c49a83');rect(351,244,258,198,'#f6e9dd');
+  rect(360,253,240,180,'#e9cfc8');
+  for(let x=360;x<600;x+=30){rect(x,253,2,180,'#f0dfd5')}
+  for(let y=253;y<433;y+=30){rect(360,y,240,2,'#f0dfd5')}
+  rect(345,238,270,5,'#c7a46b');rect(345,443,270,5,'#c7a46b');
+  ctx.fillStyle='#9a5264';ctx.font='bold 15px Georgia';ctx.fillText('DANCE FLOOR',480,347);
+
+  // Banquet tables around the dance floor.
+  tables.forEach(drawTable);
+  // Buffet table on the right.
+  rect(760,235,118,42,'#9d5966');rect(766,229,106,40,'#f5e5d9');
+  rect(778,239,24,19,'#e5b8aa');rect(811,239,24,19,'#d8b77d');rect(844,239,18,19,'#b5c2a2');
+  ctx.font='12px Georgia';ctx.fillStyle='#71384a';ctx.fillText('SWEET TABLE',819,292);
+
+  // Photo booth on left.
+  rect(76,263,112,119,'#9c5063');rect(83,270,98,104,'#f8e8dc');
+  rect(92,280,80,75,'#e8c7c4');rect(100,288,64,58,'#f5e4d9');
+  ctx.font='bold 13px Georgia';ctx.fillStyle='#71384a';ctx.fillText('PHOTO',132,311);ctx.fillText('BOOTH ♡',132,330);
+  rect(91,357,82,6,'#c7a46b');
+
+  // Guest/host sample figures.
+  const extras=[
+    {x:205,y:390,name:'Mia',outfit:'#d6a3a2',skin:'#e9c3a6',hairColor:'#4a302c',hair:'Long',accessory:'flower'},
+    {x:745,y:390,name:'Ava',outfit:'#a8b9a5',skin:'#d89d7a',hairColor:'#211c20',hair:'Curly',accessory:'bow'},
+    {x:285,y:510,name:'Noah',outfit:'#8296ad',skin:'#f0c9aa',hairColor:'#5a4035',hair:'Short',accessory:'none'}
+  ];
+  extras.forEach(c=>drawCharacter(c,.82));
+  drawCharacter(host,.95);
+  if(started)drawCharacter(guest,1);
+
+  // Subtle hall footer.
+  ctx.font='12px Georgia';ctx.fillStyle='#80505a';ctx.textAlign='center';
+  ctx.fillText('Choose a table, explore the hall, and make a memory ♡',480,612);
+  ctx.restore();
 }
 function notify(t){const n=document.getElementById('notice');n.textContent=t;n.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.style.display='none',3000)}
 function enter(){const name=document.getElementById('guestName').value.trim();if(!name){notify('Please enter your name first!');return}guest.name=name;guest.hair=document.getElementById('hair').value;guest.hairColor=document.getElementById('hairColor').value;guest.skin=document.getElementById('skin').value;guest.outfit=document.getElementById('outfit').value;guest.accessory=document.getElementById('accessory').value;guest.x=480;guest.y=405;started=true;document.getElementById('intro').style.display='none';document.getElementById('hud').style.display='block';document.getElementById('guestTag').textContent='Welcome to the party, '+name+' ♡';notify('Your character is ready! Explore the party hall.');try{localStorage.setItem('birthdayGuestAvatar',JSON.stringify(guest))}catch(e){}}
