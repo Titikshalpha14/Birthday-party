@@ -223,6 +223,29 @@ button.secondary {
   padding:11px 13px;
 }
 
+/* Small floating interaction button */
+#talkBtn {
+  width:46px;
+  height:46px;
+  min-width:46px;
+  padding:0;
+  margin:4px 2px 8px;
+  border:2px solid #f4dfb8;
+  border-radius:50%;
+  background:#70283b;
+  color:#fff8eb;
+  font-size:20px;
+  line-height:1;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 12px #32192366;
+  touch-action:manipulation;
+}
+#talkBtn:active {
+  transform:scale(.94);
+}
+
 #notice {
   position:fixed;
   left:50%;
@@ -359,7 +382,7 @@ button.secondary {
   </div>
 
   <div id="actions">
-    <button id="talkBtn" style="display:none">💬 Talk to Titiksha</button>
+    <button id="talkBtn" type="button" aria-label="Talk to Titiksha" title="Talk to Titiksha" style="display:none">💬</button>
     <button id="cakeBtn">🎂 Cake ceremony</button>
     <button id="photoBtn">📸 Take our picture</button>
   </div>
