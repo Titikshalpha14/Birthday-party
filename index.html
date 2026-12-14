@@ -365,14 +365,57 @@ function makePhoto(){
  const p=c.getContext('2d');
 
  if(imageReady(assets.photoBackground)){
-  const scale=Math.max(c.width/assets.photoBackground.naturalWidth,c.height/assets.photoBackground.naturalHeight);
-  const sw=c.width/scale,sh=c.height/scale;
+  const scale=Math.max(
+   c.width/assets.photoBackground.naturalWidth,
+   c.height/assets.photoBackground.naturalHeight
+  );
+  const sw=c.width/scale;
+  const sh=c.height/scale;
   const sx=(assets.photoBackground.naturalWidth-sw)/2;
   const sy=(assets.photoBackground.naturalHeight-sh)/2;
-  p.drawImage(assets.photoBackground,sx,sy,sw,sh,0,0,c.width,c.height);
+
+  p.drawImage(
+   assets.photoBackground,
+   sx,sy,sw,sh,
+   0,0,c.width,c.height
+  );
  }else{
   p.fillStyle='#7b3045';
   p.fillRect(0,0,c.width,c.height);
+ }
+
+ // Fixed character positions
+ drawPhotoCharacter(
+  p,
+  guest.type==='girl'?assets.girl:assets.boy,
+  245,245,215
+ );
+
+ drawPhotoCharacter(
+  p,
+  assets.host,
+  395,245,225
+ );
+
+ // Guest name
+ p.save();
+ p.textAlign='center';
+ p.textBaseline='middle';
+ p.fillStyle='#fff8ed';
+ p.shadowColor='#4b1729';
+ p.shadowBlur=5;
+
+ p.font='bold 25px Georgia';
+ p.fillText(guest.name+' & Titiksha',320,385);
+
+ // Birthday date
+ p.font='19px Georgia';
+ p.fillText('December 14, 2026',320,420);
+
+ p.restore();
+
+ document.getElementById('photoPanel').style.display='flex';
+
  }
 
  /* Fixed photo pose and fixed character positions. */
