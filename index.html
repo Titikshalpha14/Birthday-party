@@ -4,141 +4,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>A Little Birthday World ♡</title>
+<title>A Little Birthday World</title>
 <style>
-:root{
-  --wine:#70283b;
-  --rose:#efc9c7;
-  --cream:#fff7eb;
-  --gold:#c7a46b;
-  --ink:#4d3034;
-}
+:root{--wine:#70283b;--rose:#efc9c7;--cream:#fff7eb;--gold:#c7a46b;--ink:#4d3034}
 *{box-sizing:border-box}
-html,body{
-  margin:0;width:100%;height:100%;overflow:hidden;
-  background:#f7e5df;color:var(--ink);font-family:Georgia,serif
-}
-#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-.panel{
-  position:fixed;inset:0;display:flex;align-items:center;
-  justify-content:center;padding:18px;background:#43242b99;z-index:10
-}
-.card{
-  width:min(540px,100%);max-height:94vh;overflow:auto;
-  background:var(--cream);border:4px solid var(--gold);
-  outline:2px solid #fff2dc;border-radius:18px;padding:22px;
-  text-align:center;box-shadow:0 14px 45px #49222c55
-}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f7e5df;color:var(--ink);font-family:Georgia,serif}
+#game{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#43242b99}
+.card{width:min(540px,100%);max-height:94vh;overflow:auto;background:var(--cream);border:4px solid var(--gold);outline:2px solid #fff2dc;border-radius:18px;padding:22px;text-align:center;box-shadow:0 14px 45px #49222c55}
 h1{font-size:clamp(27px,6vw,42px);margin:4px 0 8px;color:var(--wine)}
 p{line-height:1.45;margin:8px 0 16px}
-input{
-  width:100%;padding:12px;border:2px solid #d9b9a9;
-  border-radius:10px;background:#fffdf8;font-size:16px;color:var(--ink)
-}
+input,select{width:100%;padding:12px;border:2px solid #d9b9a9;border-radius:10px;background:#fffdf8;font-size:16px;color:var(--ink)}
 label{display:block;text-align:left;font-size:14px;margin:10px 0 5px}
-button{
-  border:0;border-radius:10px;background:var(--wine);color:white;
-  padding:13px 17px;font-size:15px;cursor:pointer;margin:6px
-}
+button{border:0;border-radius:10px;background:var(--wine);color:white;padding:13px 17px;font-size:15px;cursor:pointer;margin:6px}
 button.secondary{background:#d9b7a9;color:#512f39}
 button:active{transform:translateY(1px)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice{
-  border:2px solid #d9b9a9;background:#fffaf4;color:var(--ink);
-  border-radius:12px;padding:10px;margin:4px
-}
-.choice.selected{border-color:var(--wine);background:#f3dfe0}
+.choice{border:2px solid #d9b9a9;background:#fffaf4;color:var(--ink);border-radius:12px;padding:10px;margin:4px}
+.choice.selected{border-color:var(--wine);background:#f3dfe0;box-shadow:0 0 0 2px #c7a46b55}
 .choice img{display:block;width:100%;height:115px;object-fit:contain;margin:auto}
 .choice span{display:block;font-weight:bold;margin-top:5px}
 #enter{margin-top:12px}
-#hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:2}
-#guestTag{
-  position:absolute;top:12px;left:50%;transform:translateX(-50%);
-  background:#fff8ebed;border:2px solid var(--gold);
-  border-radius:20px;padding:8px 14px;font-size:14px;white-space:nowrap
-}
-#help{
-  position:absolute;left:12px;bottom:12px;background:#4b2939cc;
-  color:white;padding:9px 12px;border-radius:10px;font:12px Arial
-}
-#joystick{
-  position:absolute;left:18px;bottom:22px;width:120px;height:120px;
-  border-radius:50%;background:#fff7;border:3px solid #fff9;
-  pointer-events:auto;touch-action:none;display:none
-}
-#knob{
-  position:absolute;width:48px;height:48px;left:33px;top:33px;
-  border-radius:50%;background:#8b5261;border:3px solid #fff
-}
-#actions{
-  position:absolute;right:12px;bottom:18px;display:flex;
-  flex-direction:column;align-items:flex-end;pointer-events:auto
-}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#guestTag{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff8ebed;border:2px solid var(--gold);border-radius:20px;padding:8px 14px;font-size:14px;white-space:nowrap}
+#help{position:absolute;left:12px;bottom:12px;background:#4b2939cc;color:white;padding:9px 12px;border-radius:10px;font:12px Arial}
+#joystick{position:absolute;left:18px;bottom:22px;width:120px;height:120px;border-radius:50%;background:#fff7;border:3px solid #fff9;pointer-events:auto;touch-action:none;display:none}
+#knob{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:#8b5261;border:3px solid #fff}
+#actions{position:absolute;right:12px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:auto}
 #actions button{font-size:12px;padding:11px 13px}
-#notice{
-  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
-  background:#fff8ebed;border:2px solid var(--gold);border-radius:14px;
-  padding:12px 16px;text-align:center;max-width:90%;
-  display:none;z-index:12
-}
+#notice{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff8ebed;border:2px solid var(--gold);border-radius:14px;padding:12px 16px;text-align:center;max-width:90%;display:none;z-index:5}
 #photoPanel{display:none}
-#photoCanvas{
-  width:min(100%,420px);height:auto;
-  border:4px solid var(--gold);border-radius:8px
-}
-#interactPrompt{
-  position:fixed;left:50%;bottom:100px;transform:translateX(-50%);
-  display:none;background:#fff8ebed;border:2px solid var(--gold);
-  border-radius:14px;padding:10px 15px;color:var(--wine);
-  font-weight:bold;white-space:nowrap;z-index:4;pointer-events:none
-}
-#dialogue{
-  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
-  width:min(520px,calc(100% - 28px));display:none;
-  background:var(--cream);border:3px solid var(--gold);
-  border-radius:16px;padding:15px 17px;z-index:8;
-  box-shadow:0 10px 35px #49222c55
-}
+#photoCanvas{width:min(100%,420px);height:auto;border:4px solid var(--gold);border-radius:8px}
+#interactPrompt{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);display:none;background:#fff8ebed;border:2px solid var(--gold);border-radius:14px;padding:10px 15px;color:var(--wine);font-weight:bold;white-space:nowrap;z-index:4;pointer-events:none}
+#dialogue{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(520px,calc(100% - 28px));display:none;background:var(--cream);border:3px solid var(--gold);border-radius:16px;padding:15px 17px;z-index:8;box-shadow:0 10px 35px #49222c55}
 #dialogueName{font-weight:bold;color:var(--wine);margin-bottom:6px}
 #dialogueText{line-height:1.4}
 #dialogue button{float:right;margin:8px 0 0 8px;padding:9px 14px}
 @media(min-width:760px){#joystick{display:none!important}}
-@media(max-width:759px){
-  #help{display:none}
-  #joystick{display:block}
-  .card{padding:17px}
-}
+@media(max-width:759px){#help{display:none}#joystick{display:block}.card{padding:17px}}
 </style>
 </head>
 <body>
-
 <canvas id="game"></canvas>
 
-<div class="panel" id="intro">
-  <div class="card">
-    <div style="letter-spacing:.2em;text-transform:uppercase;font:11px Arial;color:#9a715b">
-      A little celebration, just for you
-    </div>
-    <h1>Welcome to my birthday! ♡</h1>
-    <p>Enter your name, choose your party character, and explore the royal ballroom.</p>
-
-    <label for="guestName">What should we call you?</label>
-    <input id="guestName" maxlength="18" placeholder="Your name" autocomplete="given-name">
-
-    <label>Choose your character</label>
-    <div class="row">
-      <button type="button" class="choice selected" id="girlChoice">
-        <img src="Girl%20guest.png" alt="Girl guest character">
-        <span>Girl</span>
-      </button>
-      <button type="button" class="choice" id="boyChoice">
-        <img src="Boy%20guest.png" alt="Boy guest character">
-        <span>Boy</span>
-      </button>
-    </div>
-    <button id="enter">Enter the birthday party ♡</button>
+<div class="panel" id="intro"><div class="card">
+  <div style="letter-spacing:.2em;text-transform:uppercase;font:11px Arial;color:#9a715b">A little celebration, just for you</div>
+  <h1>Welcome to my birthday! ♡</h1>
+  <p>Enter your name, choose your party character, and explore the royal ballroom.</p>
+  <label for="guestName">What should we call you?</label>
+  <input id="guestName" maxlength="18" placeholder="Your name" autocomplete="given-name">
+  <label>Choose your character</label>
+  <div class="row">
+    <button type="button" class="choice selected" id="girlChoice">
+      <img src="Girl%20guest.png" alt="Girl guest character"><span>Girl</span>
+    </button>
+    <button type="button" class="choice" id="boyChoice">
+      <img src="Boy%20guest.png" alt="Boy guest character"><span>Boy</span>
+    </button>
   </div>
-</div>
+  <button id="enter">Enter the birthday party ♡</button>
+</div></div>
 
 <div id="hud">
   <div id="guestTag"></div>
@@ -149,42 +74,35 @@ button:active{transform:translateY(1px)}
     <button id="photoBtn">📸 Take our picture</button>
   </div>
 </div>
-
 <div id="notice"></div>
 <div id="interactPrompt">Press E to interact with Titiksha ♡</div>
-
 <div id="dialogue">
   <div id="dialogueName">Titiksha · Birthday Girl</div>
-  <div id="dialogueText"></div>
+  <div id="dialogueText">You made it! I'm so happy you're here! ♡</div>
   <button id="dialogueClose">Close</button>
   <button id="dialogueNext">Continue</button>
 </div>
-
-<div class="panel" id="photoPanel">
-  <div class="card">
-    <h1>Your birthday memory ♡</h1>
-    <p>Your picture has been saved as a PNG. Keep this little memory!</p>
-    <canvas id="photoCanvas" width="640" height="460"></canvas>
-    <div>
-      <button id="download">Save picture again</button>
-      <button class="secondary" id="closePhoto">Back to party</button>
-    </div>
-  </div>
-</div>
+<div class="panel" id="photoPanel"><div class="card">
+  <h1>Your birthday memory ♡</h1><p>A little keepsake from the celebration.</p>
+  <canvas id="photoCanvas" width="640" height="460"></canvas>
+  <div><button id="download">Download picture</button><button class="secondary" id="closePhoto">Back to party</button></div>
+</div></div>
 
 <script>
 (()=>{
-const canvas=document.getElementById('game');
-const ctx=canvas.getContext('2d');
-
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 let W=960,H=640,dpr=1,started=false,keys={},selectedType='girl';
+
 const hostMode=new URLSearchParams(location.search).get('host')==='1';
 
 const assets={
   background:new Image(),
   host:new Image(),
   girl:new Image(),
-  boy:new Image()
+  boy:new Image(),
+  chair:new Image(),
+  cake:new Image(),
+  photoBackground:new Image()
 };
 
 assets.background.src='Background.jfif';
@@ -192,23 +110,15 @@ assets.host.src='Birthday%20girl.png';
 assets.girl.src='Girl%20guest.png';
 assets.boy.src='Boy%20guest.png';
 
-let guest={
-  name:'Guest',type:'girl',x:480,y:470,
-  walkTime:0,moving:false,face:1,sitProgress:0
-};
+assets.chair.src='burgundy_velvet_tufted_chair.png';
+assets.cake.src='burgundy_step_cake_with_pearls.png';
+assets.photoBackground.src='burgundy_gold_happy_birthday_background.png';
 
-const host={
-  name:'Titiksha',x:480,y:280,
-  walkTime:0,moving:false,face:1,sitProgress:0
-};
+let guest={name:'Guest',type:'girl',x:480,y:470,walkTime:0,moving:false,face:1,sitProgress:0};
+const host={name:'Titiksha',x:480,y:280,walkTime:0,moving:false,face:1,sitProgress:0};
 
+let joy={x:0,y:0},cakeShown=false,ceremonyStarted=false,dialogueOpen=false,dialogueIndex=0;
 const guestSeat={x:585,y:430};
-let joy={x:0,y:0};
-let ceremonyStarted=false;
-let cakeServed=false;
-let dialogueOpen=false;
-let dialogueIndex=0;
-let photoSaved=false;
 
 const birthdayDialogue=[
   "You made it! I'm so happy you're here! ♡",
@@ -217,292 +127,123 @@ const birthdayDialogue=[
 ];
 
 function resize(){
-  dpr=Math.min(devicePixelRatio||1,2);
-  W=innerWidth;H=innerHeight;
-  canvas.width=W*dpr;
-  canvas.height=H*dpr;
-  canvas.style.width=W+'px';
-  canvas.style.height=H+'px';
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-addEventListener('resize',resize);
-resize();
+addEventListener('resize',resize);resize();
 
-function notify(message){
-  const n=document.getElementById('notice');
-  n.textContent=message;
-  n.style.display='block';
-  clearTimeout(notify.timer);
-  notify.timer=setTimeout(()=>n.style.display='none',3200);
+function notify(t){
+  const n=document.getElementById('notice');n.textContent=t;n.style.display='block';
+  clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.style.display='none',3200);
 }
-
-function imageReady(img){
-  return img.complete&&img.naturalWidth>0;
-}
+function imageReady(img){return img.complete&&img.naturalWidth>0}
 
 function drawCover(img,x,y,w,h){
   if(!imageReady(img))return false;
   const s=Math.max(w/img.naturalWidth,h/img.naturalHeight);
-  const sw=w/s,sh=h/s;
-  const sx=(img.naturalWidth-sw)/2;
-  const sy=(img.naturalHeight-sh)/2;
+  const sw=w/s,sh=h/s,sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;
   ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
   return true;
 }
 
-/* Decorative ballroom chair */
-function drawGuestChair(progress){
-  if(progress<=0)return;
-
-  const x=guestSeat.x;
-  const y=guestSeat.y;
-
-  ctx.save();
-  ctx.globalAlpha=Math.min(1,progress);
-
-  // Chair legs
-  ctx.fillStyle='#542033';
-  ctx.fillRect(x-29,y+12,8,43);
-  ctx.fillRect(x+21,y+12,8,43);
-
-  // Chair frame
-  ctx.fillStyle='#6f263b';
-  ctx.strokeStyle='#c7a46b';
-  ctx.lineWidth=4;
-  ctx.beginPath();
-  ctx.roundRect(x-37,y-65,74,89,17);
-  ctx.fill();
-  ctx.stroke();
-
-  // Upholstery
-  ctx.fillStyle='#9b485a';
-  ctx.beginPath();
-  ctx.roundRect(x-28,y-55,56,70,12);
-  ctx.fill();
-
-  // Gold decorative details
-  ctx.strokeStyle='#e0bd7e';
-  ctx.lineWidth=2;
-  ctx.beginPath();
-  ctx.moveTo(x-18,y-43);
-  ctx.quadraticCurveTo(x,y-56,x+18,y-43);
-  ctx.stroke();
-
-  ctx.fillStyle='#e4c17e';
-  ctx.beginPath();
-  ctx.arc(x,y-48,5,0,Math.PI*2);
-  ctx.fill();
-
-  ctx.fillStyle='#c7a46b';
-  ctx.fillRect(x-42,y+13,84,8);
-
-  ctx.restore();
+/* Draws an image inside a box without stretching it. */
+function drawContain(img,x,y,w,h){
+  if(!imageReady(img))return false;
+  const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight);
+  const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+  ctx.drawImage(img,x-dw/2,y-dh/2,dw,dh);
+  return true;
 }
 
-/* Detailed illustrated birthday cake */
-function drawCake(){
-  if(!ceremonyStarted)return;
-
-  const x=480,y=365;
-  ctx.save();
-
-  // Table shadow and plate
-  ctx.fillStyle='#4b2635';
-  ctx.globalAlpha=.15;
-  ctx.beginPath();
-  ctx.ellipse(x,y+30,83,17,0,0,Math.PI*2);
-  ctx.fill();
-  ctx.globalAlpha=1;
-
-  ctx.fillStyle='#fff6e8';
-  ctx.strokeStyle='#c7a46b';
-  ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.ellipse(x,y+18,72,19,0,0,Math.PI*2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Bottom cake layer
-  ctx.fillStyle='#70283b';
-  ctx.beginPath();
-  ctx.roundRect(x-53,y-13,106,34,7);
-  ctx.fill();
-
-  // Cream layer
-  ctx.fillStyle='#f3d6cf';
-  ctx.fillRect(x-53,y-18,106,10);
-
-  // Top cake layer
-  ctx.fillStyle='#9c4659';
-  ctx.beginPath();
-  ctx.roundRect(x-43,y-37,86,22,6);
-  ctx.fill();
-
-  // Frosting
-  ctx.fillStyle='#fff0df';
-  ctx.beginPath();
-  ctx.ellipse(x,y-36,44,9,0,0,Math.PI*2);
-  ctx.fill();
-
-  // Decorative icing drops
-  ctx.fillStyle='#f2d5c8';
-  for(let i=-3;i<=3;i++){
-    ctx.beginPath();
-    ctx.arc(x+i*12,y-12,4,0,Math.PI*2);
-    ctx.fill();
-  }
-
-  // Candle
-  ctx.fillStyle='#e7c47e';
-  ctx.fillRect(x-3,y-59,6,22);
-  ctx.fillStyle='#f7b64f';
-  ctx.beginPath();
-  ctx.ellipse(x,y-64,6,9,0,0,Math.PI*2);
-  ctx.fill();
-  ctx.fillStyle='#fff4c5';
-  ctx.beginPath();
-  ctx.ellipse(x,y-65,2,5,0,0,Math.PI*2);
-  ctx.fill();
-
-  ctx.textAlign='center';
-  ctx.fillStyle='#70283b';
-  ctx.font='bold 13px Georgia';
-  ctx.fillText('Birthday cake',x,y+54);
-
-  ctx.restore();
-}
-
-/* Served cake slice on a small plate */
-function drawServedSlice(){
-  if(!cakeServed)return;
-
-  const x=guestSeat.x+52;
-  const y=guestSeat.y+27;
-
-  ctx.save();
-
-  ctx.fillStyle='#fff7eb';
-  ctx.strokeStyle='#c7a46b';
-  ctx.lineWidth=2;
-  ctx.beginPath();
-  ctx.ellipse(x,y,31,10,0,0,Math.PI*2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Cake slice
-  ctx.fillStyle='#8b3048';
-  ctx.beginPath();
-  ctx.moveTo(x-17,y-4);
-  ctx.lineTo(x+15,y-4);
-  ctx.lineTo(x+5,y-19);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle='#fff0df';
-  ctx.beginPath();
-  ctx.moveTo(x-17,y-4);
-  ctx.lineTo(x+15,y-4);
-  ctx.lineTo(x+5,y-11);
-  ctx.lineTo(x-12,y-11);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.restore();
-}
-
-/* Character artwork with walking movement */
 function drawCharacter(img,ch,isHost=false){
   if(!imageReady(img))return;
-
   const targetH=isHost?150:132;
   const ratio=img.naturalWidth/img.naturalHeight;
-  const drawH=targetH;
-  const drawW=Math.min(150,drawH*ratio);
+  const drawH=targetH,drawW=Math.min(150,drawH*ratio);
 
-  const phase=ch.walkTime*13;
-  const bob=ch.moving?Math.abs(Math.sin(phase))*5:
-    Math.sin(performance.now()/520+(isHost?1:0))*.8;
-  const tilt=ch.moving?Math.sin(phase)*.045:0;
-  const squash=ch.moving?1+Math.sin(phase*2)*.012:1;
+  const bob=ch.moving?Math.abs(Math.sin(ch.walkTime*11))*4:Math.sin(performance.now()/520+(isHost?1:0))*.8;
+  const tilt=ch.moving?Math.sin(ch.walkTime*11)*.035:0;
   const sit=ch.sitProgress||0;
 
   ctx.save();
-  ctx.globalAlpha=.22;
-  ctx.fillStyle='#38202a';
-  ctx.beginPath();
-  ctx.ellipse(ch.x,ch.y+4,drawW*.25,8,0,0,Math.PI*2);
-  ctx.fill();
+  ctx.globalAlpha=.22;ctx.fillStyle='#38202a';
+  ctx.beginPath();ctx.ellipse(ch.x,ch.y+4,drawW*.25,8,0,0,Math.PI*2);ctx.fill();
   ctx.restore();
 
   ctx.save();
   ctx.translate(ch.x,ch.y-drawH/2+7-bob+sit*18);
   ctx.rotate(tilt*(1-sit));
   if(ch.face<0)ctx.scale(-1,1);
-  ctx.scale(squash*(1-sit*.23),1-sit*.22);
+  ctx.scale(1-sit*.23,1-sit*.22);
   ctx.drawImage(img,-drawW/2,-drawH/2,drawW,drawH);
   ctx.restore();
 
-  // Small footsteps while walking
-  if(ch.moving){
-    ctx.save();
-    ctx.globalAlpha=.5;
-    ctx.fillStyle='#fff0d8';
-    const footX=ch.x+(Math.sin(phase)*12);
-    ctx.beginPath();
-    ctx.ellipse(footX,ch.y+7,3,2,0,0,Math.PI*2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // Name label
+  const label=ch.name;
   ctx.font='bold 13px Georgia';
-  const tw=ctx.measureText(ch.name).width;
-  ctx.fillStyle='#fff7e9';
-  ctx.strokeStyle='#c7a46b';
-  ctx.lineWidth=1.5;
-  ctx.beginPath();
-  ctx.roundRect(ch.x-tw/2-9,ch.y-drawH-21-bob+sit*4,tw+18,22,8);
-  ctx.fill();
-  ctx.stroke();
+  const tw=ctx.measureText(label).width;
+  ctx.fillStyle='#fff7e9';ctx.strokeStyle='#c7a46b';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.roundRect(ch.x-tw/2-9,ch.y-drawH-21-bob+sit*4,tw+18,22,8);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#672b3e';ctx.textAlign='center';ctx.fillText(label,ch.x,ch.y-drawH-6-bob+sit*4);
+}
 
-  ctx.fillStyle='#672b3e';
-  ctx.textAlign='center';
-  ctx.fillText(ch.name,ch.x,ch.y-drawH-6-bob+sit*4);
+/* The new burgundy velvet chair image is placed behind the seated guest. */
+function drawGuestChair(progress){
+  if(progress<=0)return;
+  const x=guestSeat.x,y=guestSeat.y;
+  ctx.save();
+  ctx.globalAlpha=Math.min(1,progress);
+
+  if(!drawContain(assets.chair,x,y-5,150,175)){
+    ctx.fillStyle='#6f263b';ctx.strokeStyle='#c7a46b';ctx.lineWidth=4;
+    ctx.beginPath();ctx.roundRect(x-34,y-53,68,76,15);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#8f3a50';ctx.beginPath();ctx.roundRect(x-27,y-46,54,61,11);ctx.fill();
+    ctx.fillStyle='#c7a46b';ctx.fillRect(x-39,y+12,78,9);
+    ctx.fillRect(x-31,y+20,7,34);ctx.fillRect(x+24,y+20,7,34);
+  }
+  ctx.restore();
+}
+
+/* The new step cake image replaces the illustrated cake. */
+function drawCake(){
+  if(!ceremonyStarted)return;
+  const x=480,y=365;
+
+  ctx.save();
+  if(!drawContain(assets.cake,x,y,190,165)){
+    ctx.fillStyle='#fff4e7';ctx.beginPath();ctx.ellipse(x,y+16,49,13,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#c7a46b';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#8b3048';ctx.fillRect(x-32,y-8,64,22);
+    ctx.fillStyle='#f5d8d1';ctx.fillRect(x-32,y-18,64,13);
+    ctx.fillStyle='#fff1df';ctx.fillRect(x-32,y-23,64,7);
+    ctx.fillStyle='#d7a85f';ctx.fillRect(x-3,y-38,6,15);
+    ctx.fillStyle='#f6bd55';ctx.beginPath();ctx.ellipse(x,y-40,5,8,0,0,Math.PI*2);ctx.fill();
+  }
+  ctx.fillStyle='#7b3045';ctx.font='12px Georgia';ctx.textAlign='center';
+  ctx.fillText('Birthday cake',x,y+94);
+  ctx.restore();
 }
 
 function drawFallback(){
-  ctx.fillStyle='#ead1c9';
-  ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#70283b';
-  ctx.textAlign='center';
-  ctx.font='bold 24px Georgia';
+  ctx.fillStyle='#ead1c9';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#70283b';ctx.textAlign='center';ctx.font='bold 24px Georgia';
   ctx.fillText('Loading the royal ballroom…',W/2,H/2);
 }
 
 function drawScene(){
   ctx.clearRect(0,0,W,H);
-
-  const scale=Math.max(W/960,H/640);
-  const dw=960*scale,dh=640*scale;
+  const scale=Math.max(W/960,H/640),dw=960*scale,dh=640*scale;
   const ox=(W-dw)/2,oy=(H-dh)/2;
+  ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
 
-  ctx.save();
-  ctx.translate(ox,oy);
-  ctx.scale(scale,scale);
-
-  if(!drawCover(assets.background,0,0,960,640)){
-    drawFallback();
-  }
+  if(!drawCover(assets.background,0,0,960,640))drawFallback();
 
   drawCharacter(assets.host,host,true);
 
   if(started){
     drawGuestChair(guest.sitProgress);
-    drawCharacter(
-      guest.type==='girl'?assets.girl:assets.boy,
-      guest,false
-    );
-    drawServedSlice();
+    drawCharacter(guest.type==='girl'?assets.girl:assets.boy,guest,false);
   }
 
   drawCake();
@@ -511,32 +252,18 @@ function drawScene(){
 
 function enter(){
   const name=document.getElementById('guestName').value.trim();
-  if(!name){
-    notify('Please enter your name first!');
-    return;
-  }
-
-  guest.name=name;
-  guest.type=selectedType;
-  guest.x=480;
-  guest.y=470;
-  guest.sitProgress=0;
-
+  if(!name){notify('Please enter your name first!');return;}
+  guest.name=name;guest.type=selectedType;guest.x=480;guest.y=470;
   started=true;
+
   document.getElementById('intro').style.display='none';
   document.getElementById('hud').style.display='block';
+  document.getElementById('guestTag').textContent=hostMode?'Birthday girl mode · You control the host ♡':'Welcome to the party, '+name+' ♡';
 
-  document.getElementById('guestTag').textContent=
-    hostMode?'Birthday girl mode · You control the host ♡':
-    'Welcome to the party, '+name+' ♡';
+  document.getElementById('help').innerHTML=hostMode?'HOST CONTROL · WASD / ARROWS<br>You are controlling the birthday girl.':'MOVE · WASD / ARROW KEYS<br>Explore the ballroom and meet the birthday girl.';
 
-  document.getElementById('help').innerHTML=
-    hostMode?'HOST CONTROL · WASD / ARROWS<br>You control the birthday girl.':
-    'MOVE · WASD / ARROW KEYS<br>Explore the ballroom and meet the birthday girl.';
-
-  notify(hostMode?
-    'Welcome, birthday girl! ♡':
-    'Welcome in! Explore the ballroom.');
+  if(hostMode)notify('Welcome, birthday girl! You are in host-control preview. ♡');
+  else notify('Welcome in! Explore the ballroom.');
 }
 
 document.getElementById('girlChoice').onclick=()=>{
@@ -553,139 +280,61 @@ document.getElementById('boyChoice').onclick=()=>{
 
 document.getElementById('enter').onclick=enter;
 
-/* Cake ceremony and seating */
 document.getElementById('cakeBtn').onclick=()=>{
-  if(hostMode){
-    notify('Host preview: cake service is for guest sessions.');
-    return;
-  }
+  if(hostMode){notify('Host preview: cake service can be started from a guest session.');return;}
+  if(ceremonyStarted){notify('Cake has been served! Enjoy! 🎂');return;}
 
-  if(ceremonyStarted){
-    notify('Your cake has been served. Enjoy! 🎂');
-    return;
-  }
-
-  ceremonyStarted=true;
-  guest.moving=true;
-  keys={};
-  joy.x=joy.y=0;
-
+  cakeShown=true;ceremonyStarted=true;guest.moving=true;keys={};joy.x=joy.y=0;
+  notify('The cake is being served! Find your seat. 🎂');
   document.getElementById('cakeBtn').textContent='🎂 Cake served';
-
-  notify('Your seat is ready! The cake is being served. ♡');
 };
 
-/* Fixed birthday photo */
-function drawPhotoCharacter(p,img,x,y,h,angle=0){
+function drawPhotoCharacter(p,img,x,y,h,pose=0){
   if(!imageReady(img))return;
-
-  const ratio=img.naturalWidth/img.naturalHeight;
-  const w=h*ratio;
-
-  p.save();
-  p.translate(x,y);
-  p.rotate(angle);
+  const ratio=img.naturalWidth/img.naturalHeight,w=h*ratio;
+  p.save();p.translate(x,y);p.rotate(pose);
   p.drawImage(img,-w/2,-h/2,w,h);
   p.restore();
 }
 
 function makePhoto(){
-  const c=document.getElementById('photoCanvas');
-  const p=c.getContext('2d');
+  const c=document.getElementById('photoCanvas'),p=c.getContext('2d');
 
-  // Fixed photo background
-  const gradient=p.createLinearGradient(0,0,640,460);
-  gradient.addColorStop(0,'#f7e5df');
-  gradient.addColorStop(1,'#e8c5c0');
-  p.fillStyle=gradient;
-  p.fillRect(0,0,640,460);
-
-  // Ornate frame
-  p.fillStyle='#70283b';
-  p.fillRect(15,15,610,430);
-  p.fillStyle='#fff1e4';
-  p.fillRect(27,27,586,406);
-
-  p.strokeStyle='#c7a46b';
-  p.lineWidth=4;
-  p.strokeRect(35,35,570,390);
-
-  // Fixed heading
-  p.textAlign='center';
-  p.fillStyle='#70283b';
-  p.font='bold 25px Georgia';
-  p.fillText('A LITTLE BIRTHDAY MEMORY',320,75);
-
-  // Fixed character positions and poses
-  drawPhotoCharacter(
-    p,
-    guest.type==='girl'?assets.girl:assets.boy,
-    205,238,205,0
-  );
-
-  drawPhotoCharacter(
-    p,assets.host,
-    435,238,220,0
-  );
-
-  // Decorative stars
-  p.fillStyle='#c7a46b';
-  for(const [sx,sy] of [
-    [320,120],[100,145],[535,145],[320,350],[75,300],[565,300]
-  ]){
-    p.save();
-    p.translate(sx,sy);
-    p.rotate(Math.PI/4);
-    p.fillRect(-4,-4,8,8);
-    p.restore();
+  /* New burgundy-and-gold birthday background fills the keepsake canvas. */
+  if(imageReady(assets.photoBackground)){
+    const img=assets.photoBackground;
+    const scale=Math.max(c.width/img.naturalWidth,c.height/img.naturalHeight);
+    const sw=c.width/scale,sh=c.height/scale;
+    const sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;
+    p.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+  }else{
+    p.fillStyle='#f3d9d2';p.fillRect(0,0,c.width,c.height);
+    p.fillStyle='#7b3045';p.fillRect(18,18,c.width-36,c.height-36);
+    p.fillStyle='#fff1e4';p.fillRect(29,29,c.width-58,c.height-58);
   }
 
-  // Names and date
-  p.fillStyle='#70283b';
+  /* Gentle translucent panel keeps the names readable over the backdrop. */
+  p.fillStyle='#fff7ebd9';
+  p.fillRect(75,365,490,75);
+
+  drawPhotoCharacter(p,guest.type==='girl'?assets.girl:assets.boy,205,245,205,.035);
+  drawPhotoCharacter(p,assets.host,435,245,220,-.035);
+
+  p.textAlign='center';
+  p.fillStyle='#7b3045';
   p.font='bold 20px Georgia';
-  p.fillText(guest.name+' & Titiksha',320,390);
+  p.fillText(guest.name+' & Titiksha',320,393);
   p.font='16px Georgia';
-  p.fillText('December 14, 2026  ♡',320,416);
+  p.fillText('December 14, 2026  ♡',320,421);
 
   document.getElementById('photoPanel').style.display='flex';
-
-  // Automatically save the picture
-  savePhotoAutomatically();
-}
-
-function savePhotoAutomatically(){
-  const c=document.getElementById('photoCanvas');
-
-  c.toBlob(blob=>{
-    if(!blob){
-      notify('Picture ready! Please use Save picture.');
-      return;
-    }
-
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-
-    a.href=url;
-    a.download='birthday-memory-'+
-      guest.name.replace(/[^a-z0-9]/gi,'-')+'.png';
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),3000);
-
-    photoSaved=true;
-    notify('Your birthday memory has been saved! ♡');
-  },'image/png');
 }
 
 document.getElementById('photoBtn').onclick=makePhoto;
 
 document.getElementById('download').onclick=()=>{
   const a=document.createElement('a');
-  a.download='birthday-memory-'+
-    guest.name.replace(/[^a-z0-9]/gi,'-')+'.png';
+  a.download='birthday-memory-'+guest.name.replace(/[^a-z0-9]/gi,'-')+'.png';
   a.href=document.getElementById('photoCanvas').toDataURL('image/png');
   a.click();
 };
@@ -694,14 +343,9 @@ document.getElementById('closePhoto').onclick=()=>{
   document.getElementById('photoPanel').style.display='none';
 };
 
-/* Birthday girl interaction */
 function openBirthdayDialogue(){
-  dialogueOpen=true;
-  dialogueIndex=0;
-
-  document.getElementById('dialogueText').textContent=
-    birthdayDialogue[dialogueIndex];
-
+  dialogueOpen=true;dialogueIndex=0;
+  document.getElementById('dialogueText').textContent=birthdayDialogue[dialogueIndex];
   document.getElementById('dialogue').style.display='block';
   document.getElementById('interactPrompt').style.display='none';
 }
@@ -715,92 +359,57 @@ document.getElementById('dialogueClose').onclick=closeBirthdayDialogue;
 
 document.getElementById('dialogueNext').onclick=()=>{
   dialogueIndex++;
-
-  if(dialogueIndex>=birthdayDialogue.length){
-    closeBirthdayDialogue();
-    return;
-  }
-
-  document.getElementById('dialogueText').textContent=
-    birthdayDialogue[dialogueIndex];
+  if(dialogueIndex>=birthdayDialogue.length){closeBirthdayDialogue();return;}
+  document.getElementById('dialogueText').textContent=birthdayDialogue[dialogueIndex];
 };
 
-/* Keyboard controls */
 addEventListener('keydown',e=>{
   const key=e.key.toLowerCase();
 
-  if(key==='e'&&started&&!hostMode){
-    if(dialogueOpen){
-      closeBirthdayDialogue();
-    }else{
+  if(key==='e' && started && !hostMode){
+    if(dialogueOpen){closeBirthdayDialogue();}
+    else{
       const near=Math.hypot(guest.x-host.x,guest.y-host.y)<105;
       if(near)openBirthdayDialogue();
     }
-    e.preventDefault();
-    return;
+    e.preventDefault();return;
   }
 
   keys[key]=true;
-
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)){
-    e.preventDefault();
-  }
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
 });
 
-addEventListener('keyup',e=>{
-  keys[e.key.toLowerCase()]=false;
-});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
-/* Mobile joystick */
-const joyEl=document.getElementById('joystick');
-const knob=document.getElementById('knob');
+const joyEl=document.getElementById('joystick'),knob=document.getElementById('knob');
 
 function joyMove(e){
-  const r=joyEl.getBoundingClientRect();
-  const dx=e.clientX-(r.left+r.width/2);
-  const dy=e.clientY-(r.top+r.height/2);
-  const len=Math.hypot(dx,dy);
-  const m=38;
-  const k=len>m?m/len:1;
-
-  joy.x=dx*k/m;
-  joy.y=dy*k/m;
+  const r=joyEl.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  const len=Math.hypot(dx,dy),m=38,k=len>m?m/len:1;
+  joy.x=dx*k/m;joy.y=dy*k/m;
   knob.style.transform=`translate(${dx*k}px,${dy*k}px)`;
 }
 
 joyEl.addEventListener('pointerdown',e=>{
-  joyEl.setPointerCapture(e.pointerId);
-  joyMove(e);
+  joyEl.setPointerCapture(e.pointerId);joyMove(e);
 });
 
 joyEl.addEventListener('pointermove',e=>{
   if(joyEl.hasPointerCapture(e.pointerId))joyMove(e);
 });
 
-function joyEnd(){
-  joy.x=joy.y=0;
-  knob.style.transform='';
-}
-
+function joyEnd(){joy.x=joy.y=0;knob.style.transform=''}
 joyEl.addEventListener('pointerup',joyEnd);
 joyEl.addEventListener('pointercancel',joyEnd);
 
-/* Main game loop */
 let last=performance.now();
 
 function loop(now){
-  const dt=Math.min((now-last)/1000,.04);
-  last=now;
+  const dt=Math.min((now-last)/1000,.04);last=now;
 
   if(started){
-    let dx=
-      (keys.d||keys.arrowright?1:0)-
-      (keys.a||keys.arrowleft?1:0)+joy.x;
-
-    let dy=
-      (keys.s||keys.arrowdown?1:0)-
-      (keys.w||keys.arrowup?1:0)+joy.y;
-
+    let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
+    let dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;
     const len=Math.hypot(dx,dy);
     const controlled=hostMode?host:guest;
     const movementAllowed=hostMode||(!ceremonyStarted&&!dialogueOpen);
@@ -808,8 +417,7 @@ function loop(now){
     controlled.moving=movementAllowed&&len>.08;
 
     if(ceremonyStarted&&!hostMode){
-      const sx=guestSeat.x-guest.x;
-      const sy=guestSeat.y-guest.y;
+      const sx=guestSeat.x-guest.x,sy=guestSeat.y-guest.y;
       const distance=Math.hypot(sx,sy);
 
       if(distance>5){
@@ -818,55 +426,27 @@ function loop(now){
         guest.y+=sy/distance*step;
         guest.moving=true;
         guest.walkTime+=dt;
-
-        if(Math.abs(sx)>1){
-          guest.face=sx<0?-1:1;
-        }
+        if(Math.abs(sx)>1)guest.face=sx<0?-1:1;
       }else{
-        guest.x=guestSeat.x;
-        guest.y=guestSeat.y;
+        guest.x=guestSeat.x;guest.y=guestSeat.y;
         guest.moving=false;
-
-        guest.sitProgress=Math.min(
-          1,guest.sitProgress+dt*1.35
-        );
-
-        if(guest.sitProgress>=.95&&!cakeServed){
-          cakeServed=true;
-          notify('Here is your slice of birthday cake! Enjoy! ♡');
-        }
+        guest.sitProgress=Math.min(1,guest.sitProgress+dt*1.35);
       }
     }else if(controlled.moving){
-      dx/=Math.max(1,len);
-      dy/=Math.max(1,len);
-
-      controlled.x=Math.max(
-        55,Math.min(905,controlled.x+dx*145*dt)
-      );
-
-      controlled.y=Math.max(
-        210,Math.min(590,controlled.y+dy*145*dt)
-      );
-
+      dx/=Math.max(1,len);dy/=Math.max(1,len);
+      controlled.x=Math.max(55,Math.min(905,controlled.x+dx*145*dt));
+      controlled.y=Math.max(210,Math.min(590,controlled.y+dy*145*dt));
       controlled.walkTime+=dt;
-
-      if(Math.abs(dx)>.1){
-        controlled.face=dx<0?-1:1;
-      }
+      if(Math.abs(dx)>.1)controlled.face=dx<0?-1:1;
     }
 
     if(!ceremonyStarted){
       guest.sitProgress=Math.max(0,guest.sitProgress-dt*2);
     }
 
-    const nearBirthdayGirl=
-      Math.hypot(guest.x-host.x,guest.y-host.y)<105;
-
+    const nearBirthdayGirl=Math.hypot(guest.x-host.x,guest.y-host.y)<105;
     const prompt=document.getElementById('interactPrompt');
-
-    prompt.style.display=
-      (!hostMode&&nearBirthdayGirl&&!dialogueOpen&&!ceremonyStarted)
-      ?'block':'none';
+    prompt.style.display=(!hostMode&&nearBirthdayGirl&&!dialogueOpen&&!ceremonyStarted)?'block':'none';
   }
 
   drawScene();
@@ -876,14 +456,9 @@ function loop(now){
 requestAnimationFrame(loop);
 
 for(const [key,img] of Object.entries(assets)){
-  img.onerror=()=>{
-    console.warn(
-      'Could not load image asset:',
-      img.src,
-      'Check the exact filename and folder.'
-    );
-  };
+  img.onerror=()=>console.warn('Could not load image asset:',img.src,'Check the exact filename and folder.');
 }
+
 })();
 </script>
 </body>
