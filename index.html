@@ -99,9 +99,7 @@ button {
   margin:6px;
 }
 
-button:active {
-  transform:translateY(1px);
-}
+button:active { transform:translateY(1px); }
 
 button.secondary {
   background:#d9b7a9;
@@ -290,9 +288,7 @@ button.secondary {
   margin-bottom:6px;
 }
 
-#dialogueText {
-  line-height:1.4;
-}
+#dialogueText { line-height:1.4; }
 
 #dialogue button {
   float:right;
@@ -509,7 +505,7 @@ function drawCover(img,x,y,w,h) {
   return true;
 }
 
-/* Draw a ballroom asset at its natural aspect ratio */
+/* DRAW IMAGE AT NATURAL ASPECT RATIO */
 function drawBallroomAsset(img,x,y,maxW,maxH,alpha=1) {
   if (!imageReady(img)) return;
 
@@ -580,28 +576,18 @@ function drawCharacter(img,ch,isHost=false) {
   ctx.fillText(label,ch.x,ch.y-drawH-6-bob+sit*4);
 }
 
-/* NEW BURGUNDY CHAIR IN BALLROOM */
-function drawGuestChair(progress) {
-  if (progress <= 0) return;
-
-  const x = guestSeat.x;
-  const y = guestSeat.y;
-
-  ctx.save();
-  ctx.globalAlpha = Math.min(1,progress);
-
+/* NEW CHAIR — VISIBLE IN BALLROOM FROM THE START */
+function drawGuestChair() {
   drawBallroomAsset(
     assets.chair,
-    x,
-    y-10,
+    guestSeat.x,
+    guestSeat.y-10,
     190,
     190
   );
-
-  ctx.restore();
 }
 
-/* NEW PEARL CAKE IN BALLROOM */
+/* NEW PEARL CAKE — SHOWN DURING CEREMONY */
 function drawCake() {
   if (!ceremonyStarted) return;
 
@@ -643,9 +629,9 @@ function drawScene() {
     drawFallback();
   }
 
-  /* Draw chair before the seated guest */
   if (started) {
-    drawGuestChair(guest.sitProgress);
+    /* Chair is drawn behind the guest */
+    drawGuestChair();
 
     const guestImage = guest.type === 'boy'
       ? assets.boy
@@ -791,21 +777,21 @@ function makePhoto() {
     p.fillRect(0,0,c.width,c.height);
   }
 
-  /* Characters closer together; no chair or cake */
+  /* CLOSE CHARACTERS — NO CHAIR OR CAKE */
   const guestImage = guest.type === 'boy'
     ? assets.boy
     : assets.girl;
 
-  drawPhotoCharacter(p,guestImage,270,215,225,.025);
-  drawPhotoCharacter(p,assets.host,370,215,235,-.025);
+  drawPhotoCharacter(p,guestImage,275,220,235,.015);
+  drawPhotoCharacter(p,assets.host,365,220,240,-.015);
 
-  /* Ivory caption plaque */
+  /* IVORY CAPTION PLAQUE */
   p.save();
 
-  const plaqueX = 115;
+  const plaqueX = 105;
   const plaqueY = 350;
-  const plaqueW = 410;
-  const plaqueH = 82;
+  const plaqueW = 430;
+  const plaqueH = 88;
 
   p.shadowColor = 'rgba(42,20,24,.25)';
   p.shadowBlur = 12;
@@ -826,11 +812,11 @@ function makePhoto() {
   p.roundRect(plaqueX+5,plaqueY+5,plaqueW-10,plaqueH-10,11);
   p.stroke();
 
-  /* Small gold decorative details */
+  /* Gold decorative details */
   p.fillStyle = '#c7a46b';
   p.beginPath();
-  p.arc(135,391,3,0,Math.PI*2);
-  p.arc(505,391,3,0,Math.PI*2);
+  p.arc(125,394,3,0,Math.PI*2);
+  p.arc(515,394,3,0,Math.PI*2);
   p.fill();
 
   p.textAlign = 'center';
@@ -838,11 +824,11 @@ function makePhoto() {
 
   p.fillStyle = '#70283b';
   p.font = 'bold 25px Georgia';
-  p.fillText(guest.name+' & Titiksha',320,380,365);
+  p.fillText(guest.name+' & Titiksha',320,381,385);
 
   p.fillStyle = '#98724e';
   p.font = '16px Georgia';
-  p.fillText('December 14, 2026',320,410);
+  p.fillText('December 14, 2026',320,414);
 
   p.restore();
 
@@ -990,7 +976,7 @@ function loop(now) {
 
     controlled.moving = movementAllowed && len>.08;
 
-    /* Automatic walk to chair */
+    /* AUTOMATIC WALK TO CHAIR */
     if (ceremonyStarted && !hostMode) {
       const sx = guestSeat.x-guest.x;
       const sy = guestSeat.y-guest.y;
@@ -1064,4 +1050,3 @@ for (const [key,img] of Object.entries(assets)) {
 
 </body>
 </html>
-
