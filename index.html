@@ -359,13 +359,14 @@ button.secondary {
   </div>
 
   <div id="actions">
+    <button id="talkBtn" style="display:none">💬 Talk to Titiksha</button>
     <button id="cakeBtn">🎂 Cake ceremony</button>
     <button id="photoBtn">📸 Take our picture</button>
   </div>
 </div>
 
 <div id="notice"></div>
-<div id="interactPrompt">Press E to interact with Titiksha ♡</div>
+<div id="interactPrompt">Get closer to Titiksha to talk ♡</div>
 
 <div id="dialogue">
   <div id="dialogueName">Titiksha · Birthday Girl</div>
@@ -873,6 +874,13 @@ function closeBirthdayDialogue() {
 
 document.getElementById('dialogueClose').onclick = closeBirthdayDialogue;
 
+document.getElementById('talkBtn').onclick = () => {
+  if (!hostMode && !ceremonyStarted && !dialogueOpen) {
+    const near = Math.hypot(guest.x-host.x,guest.y-host.y)<105;
+    if (near) openBirthdayDialogue();
+  }
+};
+
 document.getElementById('dialogueNext').onclick = () => {
   dialogueIndex++;
 
@@ -1021,10 +1029,14 @@ function loop(now) {
 
     const prompt = document.getElementById('interactPrompt');
 
-    prompt.style.display =
-      (!hostMode && nearBirthdayGirl && !dialogueOpen && !ceremonyStarted)
-        ? 'block'
-        : 'none';
+    const canTalk =
+      (!hostMode && nearBirthdayGirl && !dialogueOpen && !ceremonyStarted);
+
+    prompt.style.display = canTalk ? 'block' : 'none';
+
+    /* Touch-friendly talk button for mobile; keyboard E still works on desktop */
+    const talkBtn = document.getElementById('talkBtn');
+    talkBtn.style.display = canTalk ? 'block' : 'none';
   }
 
   drawScene();
