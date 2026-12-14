@@ -316,10 +316,8 @@ button.secondary {
 
 <canvas id="game"></canvas>
 
-<!-- WELCOME SCREEN -->
 <div class="panel" id="intro">
   <div class="card">
-
     <div style="letter-spacing:.2em;text-transform:uppercase;font:11px Arial;color:#9a715b">
       A little celebration, just for you
     </div>
@@ -332,50 +330,27 @@ button.secondary {
     </p>
 
     <label for="guestName">What should we call you?</label>
-
-    <input
-      id="guestName"
-      maxlength="18"
-      placeholder="Your name"
-      autocomplete="given-name"
-    >
+    <input id="guestName" maxlength="18" placeholder="Your name" autocomplete="given-name">
 
     <label>Choose your character</label>
 
     <div class="row">
-
-      <button type="button"
-              class="choice selected"
-              id="girlChoice"
-              aria-pressed="true">
-
+      <button type="button" class="choice selected" id="girlChoice" aria-pressed="true">
         <img src="Girl%20guest.png" alt="Girl guest character">
         <span>Girl</span>
-
       </button>
 
-      <button type="button"
-              class="choice"
-              id="boyChoice"
-              aria-pressed="false">
-
+      <button type="button" class="choice" id="boyChoice" aria-pressed="false">
         <img src="Boy%20guest.png" alt="Boy guest character">
         <span>Boy</span>
-
       </button>
-
     </div>
 
-    <button type="button" id="enter">
-      Enter the birthday party ♡
-    </button>
-
+    <button type="button" id="enter">Enter the birthday party ♡</button>
   </div>
 </div>
 
-<!-- GAME HUD -->
 <div id="hud">
-
   <div id="guestTag"></div>
 
   <div id="help">
@@ -391,29 +366,20 @@ button.secondary {
     <button id="cakeBtn">🎂 Cake ceremony</button>
     <button id="photoBtn">📸 Take our picture</button>
   </div>
-
 </div>
 
 <div id="notice"></div>
+<div id="interactPrompt">Press E to interact with Titiksha ♡</div>
 
-<div id="interactPrompt">
-  Press E to interact with Titiksha ♡
-</div>
-
-<!-- DIALOGUE -->
 <div id="dialogue">
   <div id="dialogueName">Titiksha · Birthday Girl</div>
-  <div id="dialogueText">
-    You made it! I'm so happy you're here! ♡
-  </div>
+  <div id="dialogueText">You made it! I'm so happy you're here! ♡</div>
   <button id="dialogueClose">Close</button>
   <button id="dialogueNext">Continue</button>
 </div>
 
-<!-- PHOTO PANEL -->
 <div class="panel" id="photoPanel">
   <div class="card">
-
     <h1>Your birthday memory ♡</h1>
     <p>A little keepsake from the celebration.</p>
 
@@ -423,7 +389,6 @@ button.secondary {
       <button id="download">Download picture</button>
       <button class="secondary" id="closePhoto">Back to party</button>
     </div>
-
   </div>
 </div>
 
@@ -440,34 +405,28 @@ let started = false;
 let keys = {};
 let selectedType = 'girl';
 
-/* Host preview: add ?host=1 to the URL */
 const hostMode =
   new URLSearchParams(location.search).get('host') === '1';
 
-/* ALL IMAGE ASSETS */
 const assets = {
-  background: new Image(),
-  host: new Image(),
-  girl: new Image(),
-  boy: new Image(),
-  chair: new Image(),
-  cake: new Image(),
-  photoBackground: new Image()
+  background:new Image(),
+  host:new Image(),
+  girl:new Image(),
+  boy:new Image(),
+  chair:new Image(),
+  cake:new Image(),
+  photoBackground:new Image()
 };
 
-/* Ballroom and character images */
 assets.background.src = 'Background.jfif';
 assets.host.src = 'Birthday%20girl.png';
 assets.girl.src = 'Girl%20guest.png';
 assets.boy.src = 'Boy%20guest.png';
 
-/* Birthday photograph assets */
 assets.chair.src = 'burgundy_velvet_tufted_chair.png';
 assets.cake.src = 'burgundy_step_cake_with_pearls.png';
-assets.photoBackground.src =
-  'burgundy_gold_photobooth_backdrop_no_text.png';
+assets.photoBackground.src = 'burgundy_gold_photobooth_backdrop_no_text.png';
 
-/* GUEST AND HOST */
 let guest = {
   name:'Guest',
   type:'girl',
@@ -490,7 +449,6 @@ const host = {
 };
 
 let joy = {x:0,y:0};
-
 let cakeShown = false;
 let ceremonyStarted = false;
 let dialogueOpen = false;
@@ -512,7 +470,6 @@ function resize() {
 
   canvas.width = W*dpr;
   canvas.height = H*dpr;
-
   canvas.style.width = W+'px';
   canvas.style.height = H+'px';
 
@@ -525,12 +482,10 @@ resize();
 /* NOTIFICATIONS */
 function notify(message) {
   const n = document.getElementById('notice');
-
   n.textContent = message;
   n.style.display = 'block';
 
   clearTimeout(notify.timer);
-
   notify.timer = setTimeout(() => {
     n.style.display = 'none';
   },3200);
@@ -544,31 +499,21 @@ function imageReady(img) {
 function drawCover(img,x,y,w,h) {
   if (!imageReady(img)) return false;
 
-  const s = Math.max(
-    w/img.naturalWidth,
-    h/img.naturalHeight
-  );
-
+  const s = Math.max(w/img.naturalWidth,h/img.naturalHeight);
   const sw = w/s;
   const sh = h/s;
-
   const sx = (img.naturalWidth-sw)/2;
   const sy = (img.naturalHeight-sh)/2;
 
-  ctx.drawImage(
-    img,
-    sx,sy,sw,sh,
-    x,y,w,h
-  );
-
+  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
   return true;
 }
 
-function drawContained(p,img,x,y,maxW,maxH) {
+/* Draw a ballroom asset at its natural aspect ratio */
+function drawBallroomAsset(img,x,y,maxW,maxH,alpha=1) {
   if (!imageReady(img)) return;
 
   const ratio = img.naturalWidth/img.naturalHeight;
-
   let w = maxW;
   let h = w/ratio;
 
@@ -577,23 +522,18 @@ function drawContained(p,img,x,y,maxW,maxH) {
     w = h*ratio;
   }
 
-  p.drawImage(
-    img,
-    x-w/2,
-    y-h/2,
-    w,
-    h
-  );
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(img,x-w/2,y-h/2,w,h);
+  ctx.restore();
 }
 
 /* CHARACTER DRAWING */
 function drawCharacter(img,ch,isHost=false) {
-
   if (!imageReady(img)) return;
 
   const targetH = isHost ? 150 : 132;
   const ratio = img.naturalWidth/img.naturalHeight;
-
   const drawH = targetH;
   const drawW = Math.min(150,drawH*ratio);
 
@@ -601,52 +541,29 @@ function drawCharacter(img,ch,isHost=false) {
     ? Math.abs(Math.sin(ch.walkTime*11))*4
     : Math.sin(performance.now()/520+(isHost?1:0))*.8;
 
-  const tilt = ch.moving
-    ? Math.sin(ch.walkTime*11)*.035
-    : 0;
-
+  const tilt = ch.moving ? Math.sin(ch.walkTime*11)*.035 : 0;
   const sit = ch.sitProgress || 0;
 
   ctx.save();
   ctx.globalAlpha = .22;
   ctx.fillStyle = '#38202a';
-
   ctx.beginPath();
   ctx.ellipse(ch.x,ch.y+4,drawW*.25,8,0,0,Math.PI*2);
   ctx.fill();
   ctx.restore();
 
   ctx.save();
-
-  ctx.translate(
-    ch.x,
-    ch.y-drawH/2+7-bob+sit*18
-  );
-
+  ctx.translate(ch.x,ch.y-drawH/2+7-bob+sit*18);
   ctx.rotate(tilt*(1-sit));
 
   if (ch.face < 0) ctx.scale(-1,1);
 
-  ctx.scale(
-    1-sit*.23,
-    1-sit*.22
-  );
-
-  ctx.drawImage(
-    img,
-    -drawW/2,
-    -drawH/2,
-    drawW,
-    drawH
-  );
-
+  ctx.scale(1-sit*.23,1-sit*.22);
+  ctx.drawImage(img,-drawW/2,-drawH/2,drawW,drawH);
   ctx.restore();
 
-  /* Character name tag */
   const label = ch.name;
-
   ctx.font = 'bold 13px Georgia';
-
   const tw = ctx.measureText(label).width;
 
   ctx.fillStyle = '#fff7e9';
@@ -654,31 +571,17 @@ function drawCharacter(img,ch,isHost=false) {
   ctx.lineWidth = 1.5;
 
   ctx.beginPath();
-
-  ctx.roundRect(
-    ch.x-tw/2-9,
-    ch.y-drawH-21-bob+sit*4,
-    tw+18,
-    22,
-    8
-  );
-
+  ctx.roundRect(ch.x-tw/2-9,ch.y-drawH-21-bob+sit*4,tw+18,22,8);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = '#672b3e';
   ctx.textAlign = 'center';
-
-  ctx.fillText(
-    label,
-    ch.x,
-    ch.y-drawH-6-bob+sit*4
-  );
+  ctx.fillText(label,ch.x,ch.y-drawH-6-bob+sit*4);
 }
 
-/* GUEST CHAIR */
+/* NEW BURGUNDY CHAIR IN BALLROOM */
 function drawGuestChair(progress) {
-
   if (progress <= 0) return;
 
   const x = guestSeat.x;
@@ -687,75 +590,28 @@ function drawGuestChair(progress) {
   ctx.save();
   ctx.globalAlpha = Math.min(1,progress);
 
-  ctx.fillStyle = '#6f263b';
-  ctx.strokeStyle = '#c7a46b';
-  ctx.lineWidth = 4;
-
-  ctx.beginPath();
-  ctx.roundRect(x-34,y-53,68,76,15);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = '#8f3a50';
-
-  ctx.beginPath();
-  ctx.roundRect(x-27,y-46,54,61,11);
-  ctx.fill();
-
-  ctx.fillStyle = '#c7a46b';
-  ctx.fillRect(x-39,y+12,78,9);
-  ctx.fillRect(x-31,y+20,7,34);
-  ctx.fillRect(x+24,y+20,7,34);
-
-  ctx.beginPath();
-  ctx.arc(x,y-35,5,0,Math.PI*2);
-  ctx.fill();
+  drawBallroomAsset(
+    assets.chair,
+    x,
+    y-10,
+    190,
+    190
+  );
 
   ctx.restore();
 }
 
-/* CAKE MARKER IN BALLROOM */
+/* NEW PEARL CAKE IN BALLROOM */
 function drawCake() {
-
   if (!ceremonyStarted) return;
 
-  const x = 480;
-  const y = 365;
-
-  ctx.save();
-
-  ctx.fillStyle = '#fff4e7';
-  ctx.beginPath();
-  ctx.ellipse(x,y+16,49,13,0,0,Math.PI*2);
-  ctx.fill();
-
-  ctx.strokeStyle = '#c7a46b';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = '#8b3048';
-  ctx.fillRect(x-32,y-8,64,22);
-
-  ctx.fillStyle = '#f5d8d1';
-  ctx.fillRect(x-32,y-18,64,13);
-
-  ctx.fillStyle = '#fff1df';
-  ctx.fillRect(x-32,y-23,64,7);
-
-  ctx.fillStyle = '#d7a85f';
-  ctx.fillRect(x-3,y-38,6,15);
-
-  ctx.fillStyle = '#f6bd55';
-  ctx.beginPath();
-  ctx.ellipse(x,y-40,5,8,0,0,Math.PI*2);
-  ctx.fill();
-
-  ctx.fillStyle = '#7b3045';
-  ctx.font = '12px Georgia';
-  ctx.textAlign = 'center';
-  ctx.fillText('Birthday cake',x,y+39);
-
-  ctx.restore();
+  drawBallroomAsset(
+    assets.cake,
+    480,
+    365,
+    170,
+    170
+  );
 }
 
 /* FALLBACK */
@@ -766,29 +622,20 @@ function drawFallback() {
   ctx.fillStyle = '#70283b';
   ctx.textAlign = 'center';
   ctx.font = 'bold 24px Georgia';
-
-  ctx.fillText(
-    'Loading the royal ballroom…',
-    W/2,
-    H/2
-  );
+  ctx.fillText('Loading the royal ballroom…',W/2,H/2);
 }
 
 /* GAME SCENE */
 function drawScene() {
-
   ctx.clearRect(0,0,W,H);
 
   const scale = Math.max(W/960,H/640);
-
   const dw = 960*scale;
   const dh = 640*scale;
-
   const ox = (W-dw)/2;
   const oy = (H-dh)/2;
 
   ctx.save();
-
   ctx.translate(ox,oy);
   ctx.scale(scale,scale);
 
@@ -796,21 +643,18 @@ function drawScene() {
     drawFallback();
   }
 
-  drawCharacter(assets.host,host,true);
-
+  /* Draw chair before the seated guest */
   if (started) {
-
     drawGuestChair(guest.sitProgress);
 
-    /* This selects the correct guest image */
-    const guestImage =
-      guest.type === 'boy'
-        ? assets.boy
-        : assets.girl;
+    const guestImage = guest.type === 'boy'
+      ? assets.boy
+      : assets.girl;
 
     drawCharacter(guestImage,guest,false);
   }
 
+  drawCharacter(assets.host,host,true);
   drawCake();
 
   ctx.restore();
@@ -821,41 +665,20 @@ const girlChoice = document.getElementById('girlChoice');
 const boyChoice = document.getElementById('boyChoice');
 
 function selectCharacter(type) {
-
   selectedType = type;
 
-  girlChoice.classList.toggle(
-    'selected',
-    type === 'girl'
-  );
+  girlChoice.classList.toggle('selected',type === 'girl');
+  boyChoice.classList.toggle('selected',type === 'boy');
 
-  boyChoice.classList.toggle(
-    'selected',
-    type === 'boy'
-  );
-
-  girlChoice.setAttribute(
-    'aria-pressed',
-    type === 'girl'
-  );
-
-  boyChoice.setAttribute(
-    'aria-pressed',
-    type === 'boy'
-  );
+  girlChoice.setAttribute('aria-pressed',type === 'girl');
+  boyChoice.setAttribute('aria-pressed',type === 'boy');
 }
 
-girlChoice.addEventListener('click',() => {
-  selectCharacter('girl');
-});
-
-boyChoice.addEventListener('click',() => {
-  selectCharacter('boy');
-});
+girlChoice.addEventListener('click',() => selectCharacter('girl'));
+boyChoice.addEventListener('click',() => selectCharacter('boy'));
 
 /* ENTER PARTY */
 function enter() {
-
   const nameInput = document.getElementById('guestName');
   const name = nameInput.value.trim();
 
@@ -865,13 +688,10 @@ function enter() {
     return;
   }
 
-  /* Save both name and selected character */
   guest.name = name;
   guest.type = selectedType;
-
   guest.x = 480;
   guest.y = 470;
-
   guest.walkTime = 0;
   guest.moving = false;
   guest.face = 1;
@@ -901,19 +721,14 @@ function enter() {
 
 document.getElementById('enter').addEventListener('click',enter);
 
-document.getElementById('guestName').addEventListener(
-  'keydown',
-  e => {
-    if (e.key === 'Enter') enter();
-  }
-);
+document.getElementById('guestName').addEventListener('keydown',e => {
+  if (e.key === 'Enter') enter();
+});
 
-/* Default character selection */
 selectCharacter('girl');
 
 /* CAKE CEREMONY */
 document.getElementById('cakeBtn').onclick = () => {
-
   if (hostMode) {
     notify('Host preview: cake service can be started from a guest session.');
     return;
@@ -926,20 +741,17 @@ document.getElementById('cakeBtn').onclick = () => {
 
   cakeShown = true;
   ceremonyStarted = true;
-
   guest.moving = true;
   keys = {};
   joy.x = joy.y = 0;
 
   notify('The cake is being served! Find your seat. 🎂');
 
-  document.getElementById('cakeBtn').textContent =
-    '🎂 Cake served';
+  document.getElementById('cakeBtn').textContent = '🎂 Cake served';
 };
 
 /* PHOTO CHARACTER */
 function drawPhotoCharacter(p,img,x,y,h,pose=0) {
-
   if (!imageReady(img)) return;
 
   const ratio = img.naturalWidth/img.naturalHeight;
@@ -948,27 +760,17 @@ function drawPhotoCharacter(p,img,x,y,h,pose=0) {
   p.save();
   p.translate(x,y);
   p.rotate(pose);
-
-  p.drawImage(
-    img,
-    -w/2,
-    -h/2,
-    w,
-    h
-  );
-
+  p.drawImage(img,-w/2,-h/2,w,h);
   p.restore();
 }
 
 /* BIRTHDAY PHOTO */
 function makePhoto() {
-
   const c = document.getElementById('photoCanvas');
   const p = c.getContext('2d');
 
-  /* Background */
+  /* Photobooth background */
   if (imageReady(assets.photoBackground)) {
-
     const scale = Math.max(
       c.width/assets.photoBackground.naturalWidth,
       c.height/assets.photoBackground.naturalHeight
@@ -976,7 +778,6 @@ function makePhoto() {
 
     const sw = c.width/scale;
     const sh = c.height/scale;
-
     const sx = (assets.photoBackground.naturalWidth-sw)/2;
     const sy = (assets.photoBackground.naturalHeight-sh)/2;
 
@@ -985,81 +786,63 @@ function makePhoto() {
       sx,sy,sw,sh,
       0,0,c.width,c.height
     );
-
   } else {
-
     p.fillStyle = '#7b3045';
     p.fillRect(0,0,c.width,c.height);
   }
 
-  /* Chair behind the characters */
-  drawContained(
-    p,
-    assets.chair,
-    320,
-    250,
-    300,
-    300
-  );
+  /* Characters closer together; no chair or cake */
+  const guestImage = guest.type === 'boy'
+    ? assets.boy
+    : assets.girl;
 
-  /* Guest character */
-  const guestImage =
-    guest.type === 'boy'
-      ? assets.boy
-      : assets.girl;
+  drawPhotoCharacter(p,guestImage,270,215,225,.025);
+  drawPhotoCharacter(p,assets.host,370,215,235,-.025);
 
-  drawPhotoCharacter(
-    p,
-    guestImage,
-    250,
-    235,
-    205,
-    .035
-  );
-
-  /* Birthday girl */
-  drawPhotoCharacter(
-    p,
-    assets.host,
-    390,
-    235,
-    215,
-    -.035
-  );
-
-  /* Cake in the foreground */
-  drawContained(
-    p,
-    assets.cake,
-    320,
-    345,
-    115,
-    100
-  );
-
-  /* Gold guest name and birthday date */
+  /* Ivory caption plaque */
   p.save();
+
+  const plaqueX = 115;
+  const plaqueY = 350;
+  const plaqueW = 410;
+  const plaqueH = 82;
+
+  p.shadowColor = 'rgba(42,20,24,.25)';
+  p.shadowBlur = 12;
+  p.shadowOffsetY = 4;
+
+  p.fillStyle = '#fff8e9';
+  p.beginPath();
+  p.roundRect(plaqueX,plaqueY,plaqueW,plaqueH,15);
+  p.fill();
+
+  p.shadowColor = 'transparent';
+  p.shadowBlur = 0;
+  p.shadowOffsetY = 0;
+
+  p.strokeStyle = '#c7a46b';
+  p.lineWidth = 2;
+  p.beginPath();
+  p.roundRect(plaqueX+5,plaqueY+5,plaqueW-10,plaqueH-10,11);
+  p.stroke();
+
+  /* Small gold decorative details */
+  p.fillStyle = '#c7a46b';
+  p.beginPath();
+  p.arc(135,391,3,0,Math.PI*2);
+  p.arc(505,391,3,0,Math.PI*2);
+  p.fill();
 
   p.textAlign = 'center';
   p.textBaseline = 'middle';
 
-  p.fillStyle = '#e8c477';
-  p.shadowColor = '#3b1720';
-  p.shadowBlur = 6;
-
+  p.fillStyle = '#70283b';
   p.font = 'bold 25px Georgia';
-  p.fillText(
-    guest.name+' & Titiksha',
-    320,
-    400
-  );
+  p.fillText(guest.name+' & Titiksha',320,380,365);
 
-  p.font = '19px Georgia';
-  p.fillText(
-    'December 14, 2026',
-    320,
-    430
-  );
+  p.fillStyle = '#98724e';
+  p.font = '16px Georgia';
+  p.fillText('December 14, 2026',320,410);
 
   p.restore();
 
@@ -1070,7 +853,6 @@ document.getElementById('photoBtn').onclick = makePhoto;
 
 /* DOWNLOAD PHOTO */
 document.getElementById('download').onclick = () => {
-
   const a = document.createElement('a');
 
   a.download =
@@ -1078,10 +860,7 @@ document.getElementById('download').onclick = () => {
     guest.name.replace(/[^a-z0-9]/gi,'-')+
     '.png';
 
-  a.href = document
-    .getElementById('photoCanvas')
-    .toDataURL('image/png');
-
+  a.href = document.getElementById('photoCanvas').toDataURL('image/png');
   a.click();
 };
 
@@ -1091,7 +870,6 @@ document.getElementById('closePhoto').onclick = () => {
 
 /* DIALOGUE */
 function openBirthdayDialogue() {
-
   dialogueOpen = true;
   dialogueIndex = 0;
 
@@ -1099,22 +877,17 @@ function openBirthdayDialogue() {
     birthdayDialogue[dialogueIndex];
 
   document.getElementById('dialogue').style.display = 'block';
-
   document.getElementById('interactPrompt').style.display = 'none';
 }
 
 function closeBirthdayDialogue() {
-
   dialogueOpen = false;
-
   document.getElementById('dialogue').style.display = 'none';
 }
 
-document.getElementById('dialogueClose').onclick =
-  closeBirthdayDialogue;
+document.getElementById('dialogueClose').onclick = closeBirthdayDialogue;
 
 document.getElementById('dialogueNext').onclick = () => {
-
   dialogueIndex++;
 
   if (dialogueIndex >= birthdayDialogue.length) {
@@ -1128,21 +901,13 @@ document.getElementById('dialogueNext').onclick = () => {
 
 /* KEYBOARD CONTROLS */
 addEventListener('keydown',e => {
-
   const key = e.key.toLowerCase();
 
   if (key === 'e' && started && !hostMode) {
-
     if (dialogueOpen) {
       closeBirthdayDialogue();
     } else {
-
-      const near =
-        Math.hypot(
-          guest.x-host.x,
-          guest.y-host.y
-        ) < 105;
-
+      const near = Math.hypot(guest.x-host.x,guest.y-host.y)<105;
       if (near) openBirthdayDialogue();
     }
 
@@ -1152,10 +917,7 @@ addEventListener('keydown',e => {
 
   keys[key] = true;
 
-  if (
-    ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ']
-      .includes(e.key)
-  ) {
+  if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) {
     e.preventDefault();
   }
 });
@@ -1169,14 +931,10 @@ const joyEl = document.getElementById('joystick');
 const knob = document.getElementById('knob');
 
 function joyMove(e) {
-
   const r = joyEl.getBoundingClientRect();
 
-  const dx =
-    e.clientX-(r.left+r.width/2);
-
-  const dy =
-    e.clientY-(r.top+r.height/2);
+  const dx = e.clientX-(r.left+r.width/2);
+  const dy = e.clientY-(r.top+r.height/2);
 
   const len = Math.hypot(dx,dy);
   const m = 38;
@@ -1185,8 +943,7 @@ function joyMove(e) {
   joy.x = dx*k/m;
   joy.y = dy*k/m;
 
-  knob.style.transform =
-    `translate(${dx*k}px,${dy*k}px)`;
+  knob.style.transform = `translate(${dx*k}px,${dy*k}px)`;
 }
 
 joyEl.addEventListener('pointerdown',e => {
@@ -1195,9 +952,7 @@ joyEl.addEventListener('pointerdown',e => {
 });
 
 joyEl.addEventListener('pointermove',e => {
-  if (joyEl.hasPointerCapture(e.pointerId)) {
-    joyMove(e);
-  }
+  if (joyEl.hasPointerCapture(e.pointerId)) joyMove(e);
 });
 
 function joyEnd() {
@@ -1213,12 +968,10 @@ joyEl.addEventListener('pointercancel',joyEnd);
 let last = performance.now();
 
 function loop(now) {
-
   const dt = Math.min((now-last)/1000,.04);
   last = now;
 
   if (started) {
-
     let dx =
       (keys.d || keys.arrowright ? 1 : 0) -
       (keys.a || keys.arrowleft ? 1 : 0) +
@@ -1230,25 +983,20 @@ function loop(now) {
       joy.y;
 
     const len = Math.hypot(dx,dy);
-
     const controlled = hostMode ? host : guest;
 
     const movementAllowed =
       hostMode || (!ceremonyStarted && !dialogueOpen);
 
-    controlled.moving =
-      movementAllowed && len>.08;
+    controlled.moving = movementAllowed && len>.08;
 
-    /* Automatic walk to the chair */
+    /* Automatic walk to chair */
     if (ceremonyStarted && !hostMode) {
-
       const sx = guestSeat.x-guest.x;
       const sy = guestSeat.y-guest.y;
-
       const distance = Math.hypot(sx,sy);
 
       if (distance>5) {
-
         const step = Math.min(distance,155*dt);
 
         guest.x += sx/distance*step;
@@ -1257,68 +1005,43 @@ function loop(now) {
         guest.moving = true;
         guest.walkTime += dt;
 
-        if (Math.abs(sx)>1) {
-          guest.face = sx<0 ? -1 : 1;
-        }
-
+        if (Math.abs(sx)>1) guest.face = sx<0 ? -1 : 1;
       } else {
-
         guest.x = guestSeat.x;
         guest.y = guestSeat.y;
-
         guest.moving = false;
 
         guest.sitProgress =
           Math.min(1,guest.sitProgress+dt*1.35);
       }
-
     } else if (controlled.moving) {
-
       dx /= Math.max(1,len);
       dy /= Math.max(1,len);
 
-      controlled.x = Math.max(
-        55,
-        Math.min(905,controlled.x+dx*145*dt)
-      );
-
-      controlled.y = Math.max(
-        210,
-        Math.min(590,controlled.y+dy*145*dt)
-      );
+      controlled.x = Math.max(55,Math.min(905,controlled.x+dx*145*dt));
+      controlled.y = Math.max(210,Math.min(590,controlled.y+dy*145*dt));
 
       controlled.walkTime += dt;
 
-      if (Math.abs(dx)>.1) {
-        controlled.face = dx<0 ? -1 : 1;
-      }
+      if (Math.abs(dx)>.1) controlled.face = dx<0 ? -1 : 1;
     }
 
     if (!ceremonyStarted) {
-      guest.sitProgress =
-        Math.max(0,guest.sitProgress-dt*2);
+      guest.sitProgress = Math.max(0,guest.sitProgress-dt*2);
     }
 
     const nearBirthdayGirl =
-      Math.hypot(
-        guest.x-host.x,
-        guest.y-host.y
-      ) < 105;
+      Math.hypot(guest.x-host.x,guest.y-host.y)<105;
 
-    const prompt =
-      document.getElementById('interactPrompt');
+    const prompt = document.getElementById('interactPrompt');
 
     prompt.style.display =
-      (!hostMode &&
-       nearBirthdayGirl &&
-       !dialogueOpen &&
-       !ceremonyStarted)
+      (!hostMode && nearBirthdayGirl && !dialogueOpen && !ceremonyStarted)
         ? 'block'
         : 'none';
   }
 
   drawScene();
-
   requestAnimationFrame(loop);
 }
 
@@ -1326,10 +1049,10 @@ requestAnimationFrame(loop);
 
 /* IMAGE LOADING ERRORS */
 for (const [key,img] of Object.entries(assets)) {
-
   img.onerror = () => {
     console.warn(
       'Could not load image asset:',
+      key,
       img.src,
       'Check the exact filename and folder.'
     );
@@ -1341,3 +1064,4 @@ for (const [key,img] of Object.entries(assets)) {
 
 </body>
 </html>
+
