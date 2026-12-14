@@ -397,24 +397,22 @@ function makePhoto(){
   395,245,225
  );
 
- // Guest name
- p.save();
- p.textAlign='center';
- p.textBaseline='middle';
- p.fillStyle='#fff8ed';
- p.shadowColor='#4b1729';
- p.shadowBlur=5;
+ // Guest name and birthday date
+p.save();
+p.textAlign = 'center';
+p.textBaseline = 'middle';
 
- p.font='bold 25px Georgia';
- p.fillText(guest.name+' & Titiksha',320,385);
+p.fillStyle = '#e8c477'; // Elegant gold
+p.shadowColor = '#3b1720';
+p.shadowBlur = 6;
 
- // Birthday date
- p.font='19px Georgia';
- p.fillText('December 14, 2026',320,420);
+p.font = 'bold 25px Georgia';
+p.fillText(guest.name + ' & Titiksha', 320, 385);
 
- p.restore();
+p.font = '19px Georgia';
+p.fillText('December 14, 2026', 320, 420);
 
- document.getElementById('photoPanel').style.display='flex';
+p.restore();
 
  }
 
